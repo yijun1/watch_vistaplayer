@@ -2,16 +2,331 @@
 //  VistaPlayerApp.swift
 //  VistaPlayer Watch App
 //
-//  Created by users on 2026/8/26.
+//  Apple Watch 本地视频播放器 —— Mac HTTP Server → Watch URLSession Client 架构
 //
 
 import SwiftUI
+import WatchKit
+import Combine
 
 @main
 struct VistaPlayer_Watch_AppApp: App {
+    @StateObject private var appModel = WatchAppModel()
+    // —— 注意：不要用 isPresented + 独立 @State selectedFile！
+    //    SwiftUI 的 fullScreenCover(isPresented:) 在内容闭包里"异步地"读取 @State 时，
+    //    经常拿到旧快照（尤其是第一次赋值 → sheet onAppear 之间的同一个 RunLoop 里），
+    //    导致 if let file = selectedFile 判空 -> 显示"没有选择文件"。
+    //    改用 fullScreenCover(item:) 由 SwiftUI 原子地把 item 作为 Binding 传入，
+    //    destination 构造时机一定是 item 非 nil 的新快照。
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            WatchRootView()
+                .environmentObject(appModel)
+                .environmentObject(appModel.settings)
+                .environmentObject(appModel.downloader)
+                .environmentObject(appModel.playlist)
+                // 首页要实时观察播放进度（position 每 0.5s 刷新），player 必须独立注入
+                .environmentObject(appModel.player)
+                // —— item: Binding<WatchMediaFile?> → 当 appModel.selectedPlayFile
+                //    从 nil → 非 nil，SwiftUI 会立刻以"那个非 nil 值"为参数构建 destination。
+                //    同 onChange 先设值再 fullScreenCover 的竞争 100% 消除。
+                .fullScreenCover(
+                    item: Binding(
+                        get: { appModel.selectedPlayFile },
+                        set: { appModel.selectedPlayFile = $0 }
+                    )
+                ) { file in
+                    // 这个闭包接收的 file 是当次弹出的"确定非 nil"的 WatchMediaFile，
+                    // 不需要 if let，也不会和 onChange 的 @State 快照不同步。
+                    WatchPlayerView(file: file)
+                        .environmentObject(appModel)
+                        .environmentObject(appModel.settings)
+                        .environmentObject(appModel.downloader)
+                        .environmentObject(appModel.playlist)
+                        .environmentObject(appModel.player)
+                        .onAppear {
+                            print("🔄 [App] fullScreenCover(item:) sheet onAppear — file=\(file.fileName), id=\(file.id)")
+                        }
+                        .onDisappear {
+                            print("🔄 [App] fullScreenCover(item:) sheet onDisappear")
+                            // 关闭时清理：下一次点同文件能再次触发 item 变化
+                            if appModel.selectedPlayFile?.id == file.id {
+                                appModel.selectedPlayFile = nil
+                            }
+                        }
+                }
+                .onChange(of: appModel.selectedPlayFile) { _, newFile in
+                    if let f = newFile {
+                        print("🔄 [App] selectedPlayFile 非 nil: \(f.fileName) (id=\(f.id)). fullScreenCover(item:) 会自动弹出。")
+                    } else {
+                        print("🔄 [App] selectedPlayFile 变为 nil — fullScreenCover(item:) 自动关闭")
+                    }
+                }
+        }
+    }
+}
+
+/// App 层装配：管理全局单例和生命周期
+@MainActor
+final class WatchAppModel: ObservableObject {
+    
+    // MARK: - 核心管理器
+    
+    /// 本地文件存储管理
+    let storage = WatchStorageManager()
+
+    /// 文件完整性校验器
+    let integrityChecker = WatchIntegrityChecker()
+
+    /// HTTP 下载管理（从 Mac Server 下载）
+    let downloader = WatchFileDownloadManager()
+
+    /// 播放核心（AVPlayer 封装）
+    let player = WatchPlayerCore()
+
+    /// 历史记录
+    let history = WatchHistoryStore()
+
+    /// App 设置
+    let settings = WatchAppSettings()
+
+    /// AVAudioSession 管理（后台音频 + 中断处理）
+    let audioSession = WatchAudioSessionManager()
+
+    /// NowPlaying 控制中心
+    lazy var nowPlaying = WatchNowPlayingController(player: player)
+
+    /// 播放队列（库视图 + 播放器 ⏮/⏭ 切歌 共享数据源）
+    let playlist = WatchPlaylistStore()
+    
+    // MARK: - 状态
+
+    /// 用户点击文件 → 请求播放
+    @Published var selectedPlayFile: WatchMediaFile?
+
+    /// 已下载的本地文件列表
+    @Published var localFiles: [WatchMediaFile] = []
+
+    /// fileID → 完整性报告（刷新列表后同步重新计算）
+    @Published var integrityReports: [String: WatchFileIntegrityReport] = [:]
+
+    /// 当前是否有损坏文件（用于 UI 顶部横幅）
+    @Published var hasCorruptedFiles: Bool = false
+
+    /// Mac Server 连接状态
+    @Published var serverURL: URL?
+    
+    // MARK: - 初始化
+    
+    init() {
+        // 先恢复用户配置的 Mac Server 地址
+        serverURL = settings.macServerURL
+
+        // 刷新本地文件列表（在 playlist.attach 之前做，保证 $localFiles 订阅首次有值）
+        refreshLocalFiles()
+
+        // 下载完成后刷新本地文件列表
+        downloader.onTaskCompleted = { [weak self] _ in
+            Task { @MainActor in self?.refreshLocalFiles() }
+        }
+
+        // —— 关键：playlist 要在 MainActor 里 attach（store 本身是 @MainActor）
+        // playlist 会订阅 appModel.$localFiles / settings，下载完成 → refreshLocalFiles
+        // 后自动重排 orderedFiles，让播放列表始终同步。
+        Task { @MainActor in playlist.attach(appModel: self) }
+
+        // NowPlaying 切歌命令 → 播放队列
+        nowPlaying.onNextTrack = { [weak self] in self?.playNext() }
+        nowPlaying.onPreviousTrack = { [weak self] in self?.playPrevious() }
+        
+        // 激活后台音频会话（如果用户启用）
+        if settings.backgroundAudioEnabled {
+            audioSession.activateBackgroundAudio()
+        }
+        
+        // 监听中断通知 → 联动播放器
+        // NotificationCenter.addObserver 的 block 是非 @Sendable / 非隔离，
+        // 在 Swift 6 下不能直接调用 @MainActor 的 player.play()/pause()，
+        // 所以全部用 Task { @MainActor in ... } 包裹。
+        Task { @MainActor in
+            // 监听播放器状态变化，同步 NowPlaying
+            NotificationCenter.default.addObserver(
+                forName: .vistaPlayerInterruptionBegan,
+                object: nil,
+                queue: .main
+            ) { [weak self] _ in
+                Task { @MainActor [weak self] in
+                    self?.player.pause()
+                }
+            }
+            NotificationCenter.default.addObserver(
+                forName: .vistaPlayerInterruptionEnded,
+                object: nil,
+                queue: .main
+            ) { [weak self] _ in
+                Task { @MainActor [weak self] in
+                    self?.player.play()
+                }
+            }
+            NotificationCenter.default.addObserver(
+                forName: .vistaPlayerRouteDisconnected,
+                object: nil,
+                queue: .main
+            ) { [weak self] _ in
+                Task { @MainActor [weak self] in
+                    self?.player.pause()
+                }
+            }
+
+            // 播完自动连播（AVPlayer / FLAC 两条路由都会上报 .ended）
+            self.player.$state
+                .filter { $0 == .ended }
+                .sink { [weak self] _ in
+                    Task { @MainActor [weak self] in self?.handlePlaybackEnded() }
+                }
+                .store(in: &self.cancellables)
+
+            // 「后台音频」开关联动：关闭时立即停用音频会话（后台播放随之停止）
+            self.settings.$backgroundAudioEnabled
+                .dropFirst()
+                .sink { [weak self] enabled in
+                    Task { @MainActor [weak self] in
+                        guard let self else { return }
+                        if enabled {
+                            self.audioSession.activateBackgroundAudio()
+                        } else {
+                            self.audioSession.deactivate()
+                        }
+                    }
+                }
+                .store(in: &self.cancellables)
+        }
+    }
+    
+    // MARK: - 公共 API
+
+    func refreshLocalFiles() {
+        localFiles = storage.listFiles()
+        print("📂 [Storage] 本地文件数: \(localFiles.count)")
+        for f in localFiles {
+            print("   - \(f.fileName) (\(f.mediaType.rawValue), \(f.formattedSize))")
+        }
+        refreshIntegrityReports()
+    }
+
+    /// 重新计算完整性报告
+    func refreshIntegrityReports() {
+        let reports = integrityChecker.verifyAll(files: localFiles)
+        integrityReports = reports
+        hasCorruptedFiles = reports.values.contains { $0.status == .corrupted }
+    }
+
+    func integrity(of file: WatchMediaFile) -> WatchFileIntegrityReport? {
+        integrityReports[file.id]
+    }
+
+    func play(_ file: WatchMediaFile) {
+        print("🎯 [App] play() called: \(file.fileName), id=\(file.id), integrity=\(integrity(of: file)?.shortLabel ?? "nil")")
+        // 损坏文件：先弹报告并阻断起播（防止播放器崩溃/静默失败）
+        if let report = integrity(of: file), report.status == .corrupted {
+            print("🚫 [App] 拒绝播放损坏文件: \(file.fileName) — \(report.reason ?? "未知")")
+            errorMessage = "文件已损坏：\(report.reason ?? "请在本地列表中删除后重新下载。")"
+            return
+        }
+
+        // 进入播放器前先把 playlist 对齐到该文件（用户可在播放器里切 ⏮⏭）。
+        // 根据文件类型自动过滤：视频文件 → 视频队列；音频 → 音频队列；fallback 全库
+        let filter: WatchPlaylistStore.Filter
+        switch file.mediaType {
+        case .audio: filter = .audio
+        case .video: filter = .video
+        default:      filter = .all
+        }
+        Task { @MainActor in
+            playlist.beginPlayback(from: file, filter: filter)
+        }
+
+        // 若当前文件已在播放中（例如用户第二次点同一行），先显式 nil → 再赋值，
+        // 保证 onChange 触发 & sheet 重新 init（否则 id 相同，SwiftUI 可能不重建）。
+        if selectedPlayFile?.id == file.id {
+            print("🎯 [App] 同文件再次点击 -> reset selectedPlayFile 触发 sheet 重建")
+            selectedPlayFile = nil
+            DispatchQueue.main.async { [weak self] in
+                self?.selectedPlayFile = file
+            }
+        } else {
+            selectedPlayFile = file
+        }
+        print("🎯 [App] play() end: selectedPlayFile.id=\(selectedPlayFile?.id ?? "nil")")
+    }
+
+    func delete(_ file: WatchMediaFile) {
+        storage.deleteFile(file)
+        history.remove(id: file.id)
+        refreshLocalFiles()
+    }
+
+    /// 顶层错误消息（供 UI toast 显示）
+    @Published var errorMessage: String? = nil
+
+    /// Combine 订阅（自动连播等）
+    private var cancellables = Set<AnyCancellable>()
+
+    // MARK: - 播放列表切歌（⏮⏭ / NowPlaying / 播完连播 共用入口）
+
+    /// ⏭ 下一首。返回 nil（loop=off 到队尾）时停在当前不动。
+    func playNext() {
+        guard let next = playlist.advanceToNext(reason: "user") else {
+            print("📚 [App] playNext: 队列已到末尾（loop=off），停止")
+            return
+        }
+        switchToTrack(next)
+    }
+
+    /// ⏮ 上一首。
+    func playPrevious() {
+        guard let prev = playlist.retreatToPrev() else { return }
+        switchToTrack(prev)
+    }
+
+    /// 播完自动连播：与 ⏭ 完全同一条路径，连播策略由 playlist 内
+    /// settings.shuffleEnabled / loopMode 决策。
+    private func handlePlaybackEnded() {
+        print("📚 [App] 播放结束 → 自动连播")
+        playNext()
+    }
+
+    /// 切到队列中的指定文件：
+    /// - 同一文件（单曲循环）→ 就地 seek(0) 重播，不重建 sheet
+    /// - 损坏文件 → 阻断并提示（与 play() 同一保护语义）
+    /// - 播放页在前台 → 复用「nil → 异步赋值」模式触发 fullScreenCover(item:) 换曲
+    /// - 播放页已关闭（后台锁屏听音）→ 保存旧进度后直接换流，不弹 UI
+    private func switchToTrack(_ file: WatchMediaFile) {
+        if file.id == selectedPlayFile?.id {
+            player.seek(to: 0)
+            player.play()
+            return
+        }
+        if let report = integrity(of: file), report.status == .corrupted {
+            print("🚫 [App] 切歌目标已损坏，阻断: \(file.fileName)")
+            errorMessage = "文件已损坏：\(file.fileName)"
+            return
+        }
+        print("📚 [App] 切歌 → \(file.fileName)")
+        if selectedPlayFile != nil {
+            // 播放页在前台：nil → 异步赋值 触发 fullScreenCover(item:) 换曲重建
+            selectedPlayFile = nil
+            DispatchQueue.main.async { [weak self] in
+                self?.selectedPlayFile = file
+            }
+        } else {
+            // 后台连续播放（锁屏/垂腕）：保存旧进度后直接换流，不弹 UI；
+            // 连播的新曲目从头开始（resumeFrom: 0），不套用旧断点。
+            if let cur = player.currentFile, let (pos, dur) = player.savePosition() {
+                history.record(file: cur, position: pos, duration: dur)
+            }
+            player.open(file: file, resumeFrom: 0)
         }
     }
 }

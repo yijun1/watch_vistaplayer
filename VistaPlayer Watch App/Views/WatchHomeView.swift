@@ -46,27 +46,32 @@ struct WatchHomeView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                brandRow
+        // —— 必须用 List：.swipeActions 只在 List 行上生效（ScrollView/VStack 里会被忽略）。
+        //    行默认背景/分隔线/内边距抹掉，保留自定义极简样式。
+        List {
+            brandRow
+                .plainListRow()
 
-                if let hero = heroItem {
-                    heroCard(item: hero)
-                        .padding(.top, 10)
+            if let hero = heroItem {
+                heroCard(item: hero)
+                    .padding(.top, 10)
+                    .plainListRow()
 
-                    sectionHeader("最近播放")
-                        .padding(.top, 14)
+                sectionHeader("最近播放")
+                    .padding(.top, 14)
+                    .plainListRow()
 
-                    ForEach(Array(recentItems.dropFirst().enumerated()), id: \.element.file.id) { _, item in
-                        minimalRow(file: item.file, position: item.position, duration: item.duration)
-                    }
-                } else {
-                    emptyState
+                ForEach(Array(recentItems.dropFirst().enumerated()), id: \.element.file.id) { _, item in
+                    minimalRow(file: item.file, position: item.position, duration: item.duration)
+                        .plainListRow()
                 }
+            } else {
+                emptyState
+                    .plainListRow()
             }
-            .padding(.horizontal, 10)
-            .padding(.bottom, 8)
         }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
         .background(WatchTheme.background.ignoresSafeArea())
         .alert(item: $showInfo) { f in
             Alert(
@@ -329,4 +334,14 @@ private extension WatchMediaFile {
         (fileName as NSString).deletingPathExtension
     }
     var fileExtension: String { (filePath as NSString).pathExtension }
+}
+
+private extension View {
+    /// 清除 List 行的默认背景/内边距（保留自定义极简样式；
+    /// watchOS 没有 listRowSeparator，plain List 默认不画分隔线）
+    func plainListRow() -> some View {
+        self
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 10))
+    }
 }

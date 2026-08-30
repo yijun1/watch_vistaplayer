@@ -267,6 +267,34 @@ final class WatchAppModel: ObservableObject {
         refreshLocalFiles()
     }
 
+    /// 重命名文件：存储层改名（含 manifest 迁移）→ 历史记录按新 id 迁移 → 刷新列表
+    func rename(_ file: WatchMediaFile, toNewStem stem: String) {
+        guard let newURL = storage.renameFile(file, toNewStem: stem) else {
+            errorMessage = "重命名失败：名称为空或已存在同名文件"
+            return
+        }
+        // 名称没变（无操作）→ 不碰历史
+        guard newURL.path != file.filePath else { return }
+        let oldID = file.id
+        let oldEntry = history.entry(for: file)
+        refreshLocalFiles()
+        // 文件 id = SHA256(路径+大小+mtime)，改名后 id 变化；
+        // 把历史记录（断点/播放时间）迁移到新 id，避免改名后丢失「继续播放」
+        if let newFile = localFiles.first(where: { $0.filePath == newURL.path }) {
+            if let e = oldEntry {
+                history.upsert(WatchHistoryEntry(
+                    id: newFile.id,
+                    fileName: newFile.fileName,
+                    filePath: newFile.filePath,
+                    position: e.position,
+                    duration: e.duration,
+                    lastPlayedAt: e.lastPlayedAt
+                ))
+            }
+            history.remove(id: oldID)
+        }
+    }
+
     /// 顶层错误消息（供 UI toast 显示）
     @Published var errorMessage: String? = nil
 

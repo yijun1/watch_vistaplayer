@@ -7,7 +7,7 @@
 //    - 列表：极简行（封面符号 + 标题 + 副信息），无重卡片边框，行间细分隔线
 //    - 点击：正常 → playlist.beginPlayback + appModel.play 切入播放器
 //            损坏 → 弹窗详情
-//    - 扫动：删除 / 信息
+//    - 扫动：删除 / 重命名 / 信息
 //    - 自动：appModel.$localFiles 变化时，playlist orderedFiles 跟随刷新
 //
 
@@ -25,6 +25,8 @@ struct WatchLibraryView: View {
     @State private var showDetail: WatchMediaFile?
     @State private var fileToDelete: WatchMediaFile?
     @State private var showingDeleteConfirm = false
+    @State private var fileToRename: WatchMediaFile?
+    @State private var renameText = ""
     @State private var showingSortSheet = false
 
     /// 对应当前过滤的显示数据（= playlist.orderedFiles 因为 playlist.filter 我们在这里控制）
@@ -44,20 +46,25 @@ struct WatchLibraryView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                header
-                if rows.isEmpty {
-                    emptyState
-                } else {
-                    ForEach(rows, id: \.id) { file in
-                        row(for: file)
-                    }
+        // —— 必须用 List 而不是 ScrollView：.swipeActions 只在 List 行上生效，
+        //    套在 ScrollView/VStack 里会被静默忽略（左滑不显示删除按钮的根因）。
+        //    行默认背景/分隔线/内边距全部抹掉，保留自定义极简样式。
+        List {
+            header
+                .plainListRow()
+
+            if rows.isEmpty {
+                emptyState
+                    .plainListRow()
+            } else {
+                ForEach(rows, id: \.id) { file in
+                    row(for: file)
+                        .plainListRow()
                 }
             }
-            .padding(.horizontal, 10)
-            .padding(.bottom, 8)
         }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
         .background(WatchTheme.background.ignoresSafeArea())
         .onAppear { applyPreferredFilter() }
         .onChange(of: preferredFilter) { _, _ in applyPreferredFilter() }
@@ -71,6 +78,7 @@ struct WatchLibraryView: View {
             )
         }
         .alert(item: $showDetail) { f in detailAlert(for: f) }
+        .sheet(item: $fileToRename) { f in renameSheet(for: f) }
         .confirmationDialog("排序方式", isPresented: $showingSortSheet, titleVisibility: .visible) {
             ForEach(WatchPlaylistSortOrder.allCases) { o in
                 Button("\(o.title)\(playlist.sortOrder == o ? "（当前）" : "")") {
@@ -242,9 +250,49 @@ struct WatchLibraryView: View {
                 showingDeleteConfirm = true
             } label: { Label("删除", systemImage: "trash") }
             Button {
+                fileToRename = file
+            } label: { Label("重命名", systemImage: "pencil") }
+                .tint(.orange)
+            Button {
                 showDetail = file
             } label: { Label("信息", systemImage: "info.circle") }
                 .tint(.blue)
+        }
+    }
+
+    // MARK: - 重命名面板（watchOS TextField 点击后走系统 听写/随手写 输入）
+
+    @ViewBuilder
+    private func renameSheet(for file: WatchMediaFile) -> some View {
+        let ext = (file.filePath as NSString).pathExtension
+        VStack(spacing: 10) {
+            Text("重命名")
+                .font(.system(size: 14, weight: .bold, design: .rounded))
+                .foregroundStyle(WatchTheme.textPrimary)
+
+            TextField("文件名", text: $renameText)
+
+            if !ext.isEmpty {
+                Text("扩展名 .\(ext) 保持不变")
+                    .font(.system(size: 9, weight: .medium))
+                    .foregroundStyle(WatchTheme.textTertiary)
+            }
+
+            Button("保存") {
+                appModel.rename(file, toNewStem: renameText)
+                fileToRename = nil
+            }
+            .disabled(renameText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .tint(WatchTheme.accent)
+
+            Button("取消", role: .cancel) {
+                fileToRename = nil
+            }
+        }
+        .padding(.horizontal, 8)
+        .background(WatchTheme.background.ignoresSafeArea())
+        .onAppear {
+            renameText = (file.fileName as NSString).deletingPathExtension
         }
     }
 
@@ -302,4 +350,14 @@ struct WatchLibraryView: View {
 private extension WatchMediaFile {
     var fileNameStem: String { (fileName as NSString).deletingPathExtension }
     var fileExtension: String { (filePath as NSString).pathExtension }
+}
+
+private extension View {
+    /// 清除 List 行的默认背景/内边距（保留自定义极简样式；
+    /// watchOS 没有 listRowSeparator，plain List 默认不画分隔线）
+    func plainListRow() -> some View {
+        self
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 10))
+    }
 }

@@ -68,7 +68,7 @@ SPM 本地包（`code/VistaPlayer/Packages/`，swift-tools 5.9）：
 - 数据获取：`WatchFileDownloadManager` 经 URLSession 从 Mac HTTP 服务端下载文件到沙盒（**不走 WatchConnectivity**，与 watch-port-plan.md 的原始设计不同）
 - 持久化：JSON 文件（历史记录 `WatchHistoryStore`）+ UserDefaults（设置），不用 SwiftData
 - 主界面：`WatchRootView` 4 Tab（播放 `WatchHomeView` 品牌行+继续播放 Hero+最近播放极简列表 / 媒体库 `WatchLibraryView` 搜索+过滤+排序 / 下载 / 设置），复刻 iOS「TabView + fullScreenCover 播放器」结构，视觉为汽水音乐式极简深色风（无重卡片边框，留白+细分隔线+排版层级）；配色常量在 `Models/WatchTheme.swift`（1:1 复刻 iOS DSColor，品牌橙 #FF8A00）
-- 播放列表：`WatchPlaylistStore` 已接通 UI —— 播放器 ⏮⏭ 切歌、播完自动连播（默认列表循环，联动 shuffle/loopMode，播放器 ⟲ 可切 关/列表/单曲）、队列面板 `Views/WatchQueueView.swift`、NowPlaying 上下首命令；±15s 快进退在队列面板，表冠 seek 保留。连播防护：自然播完的文件断点清零（下次点播/环绕重播从头开始）、起播断点在结尾（≥95% 或尾 5s）钳制为 0、连续 3 首「秒切」（相邻 ended 间隔 <3s）熔断停止连播 —— 三者共同防止「断点停在结尾 → 起播即 ended → 连锁跳过 → loop.all 环绕」死循环
+- 播放列表：`WatchPlaylistStore` 已接通 UI —— 播放器 ⏮⏭ 切歌、播完自动连播（默认列表循环，联动 shuffle/loopMode）、播放模式三合一按钮（列表循环→随机→单曲，图标+控制栏下方小字标明当前模式）、队列面板 `Views/WatchQueueView.swift`、NowPlaying 上下首命令；±15s 快进退在队列面板，表冠 seek 保留，进度条支持拖动 seek。连播防护：自然播完的文件断点清零（下次点播/环绕重播从头开始）、起播断点在结尾（≥95% 或尾 5s）钳制为 0、连续 3 首「秒切」（相邻 ended 间隔 <3s）熔断停止连播 —— 三者共同防止「断点停在结尾 → 起播即 ended → 连锁跳过 → loop.all 环绕」死循环
 - 锁屏后台播放：音频文件退出播放页（垂腕/返回）继续播放（`backgroundAudioEnabled` 开关，关闭时联动停用音频会话）；后台连播直接换流不弹 UI；重新点进同一文件直接接管不重开；视频退出即停
 - 下载目录：`Documents/Downloads/{Audio,Video,Other}` 按扩展名自动归档 + manifest 完整性校验；下载完成经 `onTaskCompleted → refreshLocalFiles → playlist 重建` 自动更新所有列表
 - 代码按职责分目录：`PlayerCore/`、`Models/`、`Storage/`（存储配额 + 完整性校验）、`SystemIntegration/`（NowPlaying/音频会话/下载）、`Views/`，类名统一 `Watch` 前缀

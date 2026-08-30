@@ -12,14 +12,16 @@
 //  │     曲名 · 副标题（白标题 + 弱化副标题）       │ ← 深色 sheet：曲名区
 //  │                                              │
 //  │  ── ─ ─ ─ ─ 深色 sheet 顶切圆角 ─ ─ ─ ─ ─    │
-//  │ 🔊  ⏮  ▶(大黑圆) ⏭   ↭   ⟲                │ ← 控制栏 6 图标
+//  │ 🔊  ⏮  ▶(大白圆) ⏭   🔁                  │ ← 控制栏 5 图标
+//  │              列表循环（模式小字）            │ ← 当前播放模式常驻标签
 //  │ 00:34  ▓▓▓▓▓░░░░░░░░░░░          -03:35     │ ← 进度条 左已用 右剩余
 //  └──────────────────────────────────────────────┘
 //
 //  样式关键词（深色极简）:
 //  - 控制栏 + 进度条：深色 sheet（白 7%），顶部切圆角（topLeft/topRight）
 //  - 曲名卡：同一深色 sheet（与控制栏视觉连续）
-//  - 6 图标：白色 SF Symbol，播放键=大白圆黑图标，第 5/6 激活变品牌橙
+//  - 5 图标：白色 SF Symbol，播放键=大白圆黑图标；末位为播放模式三合一按钮
+//    （列表循环→随机→单曲，图标 repeat/shuffle/repeat.1，下方小字常驻显示当前模式）
 //  - 左上：返回 chevron.left.circle.fill；右上：list.bullet.circle.fill（队列）
 //  - 左时间正（MM:SS），右时间负（-MM:SS）
 //  - 唱片 15fps 手动驱动，倍速越高旋转越快
@@ -368,10 +370,15 @@ struct WatchPlayerView: View {
             infoCard
                 .padding(.top, 6)
 
-            // —— 3A. 控制栏（6 图标）——
+            // —— 3A. 控制栏（5 图标：音量/上一首/播放暂停/下一首/播放模式）——
             controlBar
                 .padding(.top, 2)
-                .padding(.bottom, 4)
+
+            // watchOS 无「悬停」概念：控制栏下方常驻小字标明当前播放模式
+            Text(playModeTitle)
+                .font(.system(size: 8, weight: .medium, design: .rounded))
+                .foregroundStyle(WatchTheme.textTertiary)
+                .padding(.bottom, 2)
 
             // —— 3B. 进度条 + 左正右负时间 ——
             progressBarAndTimes
@@ -421,8 +428,8 @@ struct WatchPlayerView: View {
         return "\(ext) · \(file.formattedSize)"
     }
 
-    // MARK: - 控制栏（参考图 6 图标）
-    // 顺序严格：🔊 音量 | ⏮ 上一首 | ▶ 播放(大黑圆 最大) | ⏭ 下一首 | ↭ 随机 | ⟲ 循环
+    // MARK: - 控制栏（5 图标）
+    // 顺序严格：🔊 音量 | ⏮ 上一首 | ▶ 播放(大白圆 最大) | ⏭ 下一首 | 🔁 播放模式（三合一）
 
     @ViewBuilder
     private var controlBar: some View {
@@ -474,23 +481,59 @@ struct WatchPlayerView: View {
                 appModel.playNext()
             }
 
-            // 5. ↭ shuffle (active 变品牌橙)
+            // 5. 播放模式（三合一按钮）：列表循环(默认) → 随机 → 单曲 → 列表循环
             ctrl(
-                icon: "shuffle",
+                icon: playModeIcon,
                 size: 15,
-                active: settings.shuffleEnabled,
-                action: { settings.shuffleEnabled.toggle() }
-            )
-
-            // 6. ⟲ loop (off/all/one 切换，active 变橙)
-            ctrl(
-                icon: loopIcon,
-                size: 15,
-                active: loopIsActive,
-                action: cycleLoopMode
+                active: true,
+                action: cyclePlayMode
             )
         }
         .frame(maxWidth: .infinity)
+    }
+
+    // MARK: - 播放模式（三态合一：列表循环 / 随机 / 单曲）
+
+    private enum PlayMode {
+        case listAll, shuffle, one
+    }
+
+    /// 当前播放模式。persisted loopMode=.off 为历史遗留值（UI 已无「关」入口），
+    /// 显示上归入列表循环，点击一次即进入正常三态循环。
+    private var playMode: PlayMode {
+        if settings.shuffleEnabled { return .shuffle }
+        return settings.loopMode == .one ? .one : .listAll
+    }
+
+    private var playModeIcon: String {
+        switch playMode {
+        case .listAll: return "repeat"
+        case .shuffle: return "shuffle"
+        case .one:     return "repeat.1"
+        }
+    }
+
+    private var playModeTitle: String {
+        switch playMode {
+        case .listAll: return "列表循环"
+        case .shuffle: return "随机播放"
+        case .one:     return "单曲循环"
+        }
+    }
+
+    /// 点击切换：列表循环 → 随机（列表顺序打乱，整库轮播）→ 单曲 → 列表循环
+    private func cyclePlayMode() {
+        switch playMode {
+        case .listAll:
+            settings.shuffleEnabled = true
+        case .shuffle:
+            settings.shuffleEnabled = false
+            settings.loopMode = .one
+        case .one:
+            settings.loopMode = .all
+        }
+        print("🔁 [Mode] 播放模式 → \(playModeTitle)")
+        WKInterfaceDevice.current().play(.click)
     }
 
     /// 控制按钮（深色极简风：默认白色 SF Symbol，激活态品牌橙）
@@ -522,39 +565,28 @@ struct WatchPlayerView: View {
         return "speaker.wave.2.fill"
     }
 
-    private var loopIcon: String {
-        switch settings.loopMode {
-        case .off: return "repeat"
-        case .all: return "repeat"
-        case .one: return "repeat.1"
-        }
-    }
-
-    private var loopIsActive: Bool {
-        settings.loopMode != .off
-    }
-
-    private func cycleLoopMode() {
-        switch settings.loopMode {
-        case .off: settings.loopMode = .all
-        case .all: settings.loopMode = .one
-        case .one: settings.loopMode = .off
-        }
-    }
-
     // MARK: - 进度条 + 左已用 / 右-剩余 时间
+
+    /// 拖动中的临时进度（0…1）；nil = 未拖动，显示跟随播放器实时位置
+    @State private var dragProgress: Double? = nil
+
+    /// 当前应显示的播放位置：拖动中显示拖动目标，松手后回落到播放器实时位置
+    private var displayedPosition: TimeInterval {
+        if let d = dragProgress, player.duration > 0 { return d * player.duration }
+        return player.position
+    }
 
     @ViewBuilder
     private var progressBarAndTimes: some View {
         VStack(spacing: 2) {
             HStack(spacing: 6) {
-                // 左：MM:SS 已用
-                Text(formatHMS(player.position))
+                // 左：MM:SS 已用（拖动中实时预览目标位置）
+                Text(formatHMS(displayedPosition))
                     .font(.system(size: 9, weight: .medium, design: .rounded))
                     .foregroundStyle(WatchTheme.textTertiary)
                     .monospacedDigit()
 
-                // 进度条：深灰已用 + 浅灰未用（与参考图线性 1:1）
+                // 进度条：支持点击/拖动 seek 到任意位置（触控热区加高，视觉仍是细条+圆点）
                 GeometryReader { geo in
                     ZStack(alignment: .leading) {
                         // 未用部分底色
@@ -573,11 +605,26 @@ struct WatchPlayerView: View {
                             .offset(x: geo.size.width * CGFloat(progressValue) - 4)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+                    .gesture(
+                        DragGesture(minimumDistance: 0)
+                            .onChanged { value in
+                                guard player.duration > 0 else { return }
+                                dragProgress = min(max(Double(value.location.x / geo.size.width), 0), 1)
+                            }
+                            .onEnded { value in
+                                guard player.duration > 0 else { return }
+                                let frac = min(max(Double(value.location.x / geo.size.width), 0), 1)
+                                dragProgress = nil
+                                WKInterfaceDevice.current().play(.click)
+                                player.seek(to: frac * player.duration)
+                            }
+                    )
                 }
-                .frame(height: 8)
+                .frame(height: 22)
 
-                // 右：-MM:SS 剩余（图：-03:35 负值格式）
-                let remain = max(0, player.duration - player.position)
+                // 右：-MM:SS 剩余（图：-03:35 负值格式；拖动中跟随预览）
+                let remain = max(0, player.duration - displayedPosition)
                 Text("-" + formatHMS(remain))
                     .font(.system(size: 9, weight: .medium, design: .rounded))
                     .foregroundStyle(WatchTheme.textTertiary)
@@ -588,6 +635,8 @@ struct WatchPlayerView: View {
     }
 
     private var progressValue: Double {
+        // 拖动中优先显示手指位置（seek 完成前 player.position 还是旧值）
+        if let d = dragProgress { return d }
         let d = player.duration
         guard d > 0 else { return 0 }
         return min(max(player.position / d, 0), 1)

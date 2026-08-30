@@ -265,6 +265,52 @@ final class WatchStorageManager {
         let integrity = WatchIntegrityChecker(storage: self)
         integrity.removeManifest(fileName: file.fileName, from: dir)
     }
+
+    /// 重命名（同目录，保留原扩展名）。
+    /// 返回新文件 URL；名称为空/含非法字符清洗后为空/同名冲突/移动失败 → 返回 nil；
+    /// 新名与旧名相同 → 返回原 URL（无操作）。
+    @discardableResult
+    func renameFile(_ file: WatchMediaFile, toNewStem rawStem: String) -> URL? {
+        let srcURL = URL(fileURLWithPath: file.filePath)
+        let dir = srcURL.deletingLastPathComponent()
+        let ext = srcURL.pathExtension
+        // 清洗：去首尾空白，剔除路径分隔符（防目录穿越）
+        let stem = rawStem
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: "/", with: "-")
+            .replacingOccurrences(of: ":", with: "-")
+        guard !stem.isEmpty else { return nil }
+        let newName = ext.isEmpty ? stem : "\(stem).\(ext)"
+        guard newName != file.fileName else { return srcURL }
+        let dest = dir.appendingPathComponent(newName)
+        guard !fm.fileExists(atPath: dest.path) else {
+            print("✏️ [Storage] 重命名冲突，目标已存在: \(newName)")
+            return nil
+        }
+        do {
+            try fm.moveItem(at: srcURL, to: dest)
+        } catch {
+            print("✏️ [Storage] 重命名失败: \(file.fileName) → \(newName), error=\(error)")
+            return nil
+        }
+        // manifest 迁移（同目录，按新文件名重写 key；无 manifest 条目则跳过）
+        let integrity = WatchIntegrityChecker(storage: self)
+        var dict = integrity.loadManifest(for: dir)
+        if let entry = dict.removeValue(forKey: file.fileName) {
+            dict[newName] = DownloadManifestEntry(
+                fileName: newName,
+                expectedBytes: entry.expectedBytes,
+                actualBytes: entry.actualBytes,
+                sourceURL: entry.sourceURL,
+                downloadedAt: entry.downloadedAt,
+                etag: entry.etag,
+                quickFingerprint: entry.quickFingerprint
+            )
+            integrity.saveManifest(Array(dict.values), for: dir)
+        }
+        print("✏️ [Storage] 重命名: \(file.fileName) → \(newName)")
+        return dest
+    }
     
     func deleteTmpFiles() {
         if let urls = try? fm.contentsOfDirectory(at: tmpDir, includingPropertiesForKeys: nil) {

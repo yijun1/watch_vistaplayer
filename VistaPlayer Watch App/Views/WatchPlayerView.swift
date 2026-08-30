@@ -638,7 +638,16 @@ struct WatchPlayerView: View {
             }
             return
         }
-        let resumePos = appModel.history.entry(for: file)?.position ?? 0
+        // —— 断点钳制：断点已在结尾（≥ 时长-5s 或 ≥95%）视为「已播完」，从头开始。
+        //    否则 seek 到结尾会立刻触发 ended → 连播连锁跳过整个列表（死循环真因）。
+        //    这也让「媒体库点击已播完的文件」自然表现为重新播放。
+        let entry = appModel.history.entry(for: file)
+        var resumePos = entry?.position ?? 0
+        if let entry, entry.duration > 0,
+           resumePos >= entry.duration - 5 || resumePos >= entry.duration * 0.95 {
+            print("🎬 [PlayerView] 断点已在结尾（\(resumePos)/\(entry.duration)），重置为 0")
+            resumePos = 0
+        }
         print("🎬 [PlayerView] resumePos=\(resumePos), will call core.open()")
         // 起播即登记历史（即使播放不足 5s 也能在首页出现）
         appModel.history.record(file: file, position: resumePos, duration: player.duration)
@@ -664,6 +673,9 @@ struct WatchPlayerView: View {
     }
     private func saveFinalPosition() {
         guard file.id == player.currentFile?.id,
+              // 自然播完（.ended）的断点已由连播逻辑清零为 0，
+              // 这里跳过保存，避免 onDisappear/轮询把结尾位置重新写回
+              player.state != .ended,
               let (pos, dur) = player.savePosition() else { return }
         // 用 record（upsert 语义）而非 updatePosition：首次播放的文件没有历史条目，
         // updatePosition 会静默跳过，导致首页「暂无播放记录」永不消失。

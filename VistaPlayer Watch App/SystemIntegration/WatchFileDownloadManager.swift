@@ -61,7 +61,8 @@ final class WatchFileDownloadManager: NSObject, ObservableObject {
 
     private var session: URLSession!
     private let storage = WatchStorageManager()
-    private let maxConcurrent = 1  // watch 内存有限，串行下载
+    /// 最大并发下载数：一个文件占一条线程/连接，最多 3 个文件同时下载
+    private let maxConcurrent = 3
     
     private var activeTasks = 0
     
@@ -72,6 +73,8 @@ final class WatchFileDownloadManager: NSObject, ObservableObject {
         config.allowsCellularAccess = false
         config.waitsForConnectivity = true
         config.timeoutIntervalForRequest = 60
+        // 默认每主机连接数有限（iOS/watchOS 通常为 4），保证 3 并发下载不被卡住
+        config.httpMaximumConnectionsPerHost = 4
         
         session = URLSession(configuration: config, delegate: self, delegateQueue: nil)
     }
@@ -118,12 +121,13 @@ final class WatchFileDownloadManager: NSObject, ObservableObject {
     // MARK: - Queue
     
     private func startNextIfPossible() {
-        guard activeTasks < maxConcurrent else { return }
-        
-        if let next = tasks.first(where: {
-            if case .queued = $0.state { return true }
-            return false
-        }) {
+        // 填满所有空闲并发槽：批量入队时一次性起 3 个；
+        // 单个任务完成/失败腾出位置时补位一个
+        while activeTasks < maxConcurrent,
+              let next = tasks.first(where: {
+                  if case .queued = $0.state { return true }
+                  return false
+              }) {
             start(next)
         }
     }

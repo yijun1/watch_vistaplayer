@@ -41,6 +41,8 @@ struct WatchDownloadListView: View {
                         Text(error)
                             .foregroundStyle(.red)
                     } else {
+                        // 一键下载全部（自动跳过已下载 / 下载中的文件）
+                        downloadAllRow
                         ForEach(remoteFiles) { entry in
                             remoteFileRow(for: entry)
                         }
@@ -56,7 +58,7 @@ struct WatchDownloadListView: View {
                             .foregroundStyle(.secondary)
                     } else {
                         ForEach(downloader.tasks) { task in
-                            downloadTaskRow(for: task)
+                            DownloadTaskRow(task: task)
                         }
                     }
                 } header: {
@@ -195,63 +197,50 @@ struct WatchDownloadListView: View {
         }
     }
     
-    // MARK: - Download Task Row
-    
-    private func downloadTaskRow(for task: WatchDownloadTask) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+    // MARK: - 一键下载全部
+
+    /// 待下载数量（未下载且不在下载中的远端媒体文件）
+    private var pendingDownloadCount: Int {
+        remoteFiles.filter { !$0.isDirectory && downloadStatus(for: $0) == .none }.count
+    }
+
+    private var downloadAllRow: some View {
+        let pending = pendingDownloadCount
+        return Button(action: { /* no-op；命中测试用 onTapGesture */ }) {
             HStack {
                 Image(systemName: "arrow.down.circle.fill")
-                    .foregroundStyle(.orange)
-                
-                Text(task.fileName)
+                    .foregroundStyle(pending > 0 ? Color.orange : Color.secondary)
+                Text(pending > 0 ? "下载全部音视频（\(pending) 个）" : "全部已下载")
                     .font(.caption)
-                    .lineLimit(1)
-                
+                    .foregroundStyle(pending > 0 ? WatchTheme.textPrimary : WatchTheme.textTertiary)
                 Spacer()
-                
-                if case .completed = task.state {
-                    Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(.green)
-                } else if case .failed = task.state {
-                    Image(systemName: "exclamationmark.circle.fill")
-                        .foregroundStyle(.red)
-                } else if case .downloading = task.state {
-                    // 旋转指示器
+                if downloader.isDownloading {
                     ProgressView()
                         .scaleEffect(0.6)
                 }
             }
-            
-            // 进度条
-            if case .downloading(let progress, let downloaded, let total) = task.state {
-                ProgressView(value: max(0, min(progress, 1)))
-                    .progressViewStyle(.linear)
-                
-                HStack {
-                    Text(ByteCountFormatter.string(fromByteCount: downloaded, countStyle: .binary))
-                    if total > 0 {
-                        Text("/")
-                        Text(ByteCountFormatter.string(fromByteCount: total, countStyle: .binary))
-                    }
-                    Spacer()
-                    if progress >= 0 {
-                        Text("\(Int(progress * 100))%")
-                    }
-                }
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-            } else if case .completed = task.state {
-                Text("下载完成")
-                    .font(.caption2)
-                    .foregroundStyle(.green)
-            } else if case .failed(let error) = task.state {
-                Text(error.localizedDescription)
-                    .font(.caption2)
-                    .foregroundStyle(.red)
+            .contentShape(Rectangle())
+            .onTapGesture {
+                guard pending > 0 else { return }
+                downloadAll()
             }
         }
+        .buttonStyle(.plain)
     }
-    
+
+    /// 一键下载：遍历远端文件，跳过 已下载/下载中，逐个入队（download() 内部有同名去重兜底）
+    private func downloadAll() {
+        guard let serverURL = appModel.settings.macServerURL else { return }
+        let pending = remoteFiles.filter { !$0.isDirectory && downloadStatus(for: $0) == .none }
+        var started = 0
+        for entry in pending {
+            guard let fileURL = resolveFileURL(path: entry.path, serverURL: serverURL) else { continue }
+            _ = downloader.download(fileURL: fileURL, fileName: entry.name)
+            started += 1
+        }
+        print("▶️ [Download] 一键下载全部：新增 \(started) 个任务（并发上限 3，超出自动排队）")
+    }
+
     // MARK: - Scan
 
     private func scanServer() async {
@@ -353,6 +342,76 @@ struct WatchDownloadListView: View {
         }
         
         return entries
+    }
+}
+
+// MARK: - Download Task Row
+
+/// 单个下载任务行：@ObservedObject 直接订阅 task.state，
+/// 进度条 / 百分比随 URLSession 回调实时刷新（不依赖 tasks 数组整体变化）
+private struct DownloadTaskRow: View {
+    @ObservedObject var task: WatchDownloadTask
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Image(systemName: "arrow.down.circle.fill")
+                    .foregroundStyle(.orange)
+
+                Text(task.fileName)
+                    .font(.caption)
+                    .lineLimit(1)
+
+                Spacer()
+
+                if case .completed = task.state {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(.green)
+                } else if case .failed = task.state {
+                    Image(systemName: "exclamationmark.circle.fill")
+                        .foregroundStyle(.red)
+                } else if case .downloading = task.state {
+                    ProgressView()
+                        .scaleEffect(0.6)
+                }
+            }
+
+            // 进度条（服务器未返回 Content-Length 时 progress = -1，显示不定态条）
+            if case .downloading(let progress, let downloaded, let total) = task.state {
+                if progress >= 0 {
+                    ProgressView(value: min(progress, 1))
+                        .progressViewStyle(.linear)
+                        .tint(.orange)
+                } else {
+                    ProgressView()
+                        .progressViewStyle(.linear)
+                        .tint(.orange)
+                }
+
+                HStack {
+                    Text(ByteCountFormatter.string(fromByteCount: downloaded, countStyle: .binary))
+                    if total > 0 {
+                        Text("/")
+                        Text(ByteCountFormatter.string(fromByteCount: total, countStyle: .binary))
+                    }
+                    Spacer()
+                    if progress >= 0 {
+                        Text("\(Int(progress * 100))%")
+                    }
+                }
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
+            } else if case .completed = task.state {
+                Text("下载完成")
+                    .font(.caption2)
+                    .foregroundStyle(.green)
+            } else if case .failed(let error) = task.state {
+                Text(error.localizedDescription)
+                    .font(.caption2)
+                    .foregroundStyle(.red)
+            }
+        }
     }
 }
 

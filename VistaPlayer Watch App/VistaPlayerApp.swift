@@ -290,10 +290,30 @@ final class WatchAppModel: ObservableObject {
         switchToTrack(prev)
     }
 
+    /// 上一次处理 .ended 的时间 & 连续「秒切」计数（连播熔断用）
+    private var lastEndedHandledAt: Date = .distantPast
+    private var consecutiveFastEnds = 0
+
     /// 播完自动连播：与 ⏭ 完全同一条路径，连播策略由 playlist 内
     /// settings.shuffleEnabled / loopMode 决策。
     private func handlePlaybackEnded() {
+        // —— 熔断：相邻两次 ended 间隔 < 3s 视为「秒切」（起播即结束），
+        //    连续 3 次则停止连播，防止异常文件在 loop.all 环绕下无限跳过（死循环兜底）。
+        let now = Date()
+        consecutiveFastEnds = (now.timeIntervalSince(lastEndedHandledAt) < 3) ? consecutiveFastEnds + 1 : 0
+        lastEndedHandledAt = now
+        guard consecutiveFastEnds < 3 else {
+            print("🛑 [App] 连播熔断：连续 \(consecutiveFastEnds) 首秒切，停止自动连播")
+            consecutiveFastEnds = 0
+            errorMessage = "多首文件连续播放失败，已停止自动连播"
+            return
+        }
         print("📚 [App] 播放结束 → 自动连播")
+        // —— 断点清零：自然播完的文件，下次点播 / 列表循环环绕回来时从头再播，
+        //    而不是 resume 到结尾导致起播即 ended（死循环真因）。
+        if let cur = player.currentFile, player.duration > 0 {
+            history.record(file: cur, position: 0, duration: player.duration)
+        }
         playNext()
     }
 
@@ -323,7 +343,10 @@ final class WatchAppModel: ObservableObject {
         } else {
             // 后台连续播放（锁屏/垂腕）：保存旧进度后直接换流，不弹 UI；
             // 连播的新曲目从头开始（resumeFrom: 0），不套用旧断点。
-            if let cur = player.currentFile, let (pos, dur) = player.savePosition() {
+            // 若旧曲目是自然播完（.ended），断点已在 handlePlaybackEnded 清零，
+            // 这里跳过保存，避免把结尾位置重新写回历史。
+            if player.state != .ended,
+               let cur = player.currentFile, let (pos, dur) = player.savePosition() {
                 history.record(file: cur, position: pos, duration: dur)
             }
             player.open(file: file, resumeFrom: 0)

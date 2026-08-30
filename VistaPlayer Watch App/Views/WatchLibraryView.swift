@@ -22,12 +22,24 @@ struct WatchLibraryView: View {
     let preferredFilter: WatchPlaylistStore.Filter
 
     // 交互状态
-    @State private var showDetail: WatchMediaFile?
-    @State private var fileToDelete: WatchMediaFile?
-    @State private var showingDeleteConfirm = false
+    // ⚠️ 弹窗统一走单一 .alert(item:)：SwiftUI 在同一视图上叠多个 .alert
+    // （isPresented + item）时后者会吞掉前者 —— 这正是「点删除没反应」的根因
+    @State private var activeAlert: LibraryAlert?
     @State private var fileToRename: WatchMediaFile?
     @State private var renameText = ""
     @State private var showingSortSheet = false
+
+    /// 本视图所有 alert 的统一入口（删除确认 / 文件详情）
+    private enum LibraryAlert: Identifiable {
+        case deleteConfirm(WatchMediaFile)
+        case detail(WatchMediaFile)
+        var id: String {
+            switch self {
+            case .deleteConfirm(let f): return "del-" + f.id
+            case .detail(let f): return "info-" + f.id
+            }
+        }
+    }
 
     /// 对应当前过滤的显示数据（= playlist.orderedFiles 因为 playlist.filter 我们在这里控制）
     private var rows: [WatchMediaFile] { playlist.orderedFiles }
@@ -69,15 +81,7 @@ struct WatchLibraryView: View {
         .onAppear { applyPreferredFilter() }
         .onChange(of: preferredFilter) { _, _ in applyPreferredFilter() }
         .searchable(text: $playlist.searchText, placement: .automatic, prompt: "搜索文件名")
-        .alert(isPresented: $showingDeleteConfirm) {
-            Alert(
-                title: Text("删除文件"),
-                message: Text("确定要永久删除「\(fileToDelete?.fileName ?? "")」吗？"),
-                primaryButton: .destructive(Text("删除"), action: commitDelete),
-                secondaryButton: .cancel()
-            )
-        }
-        .alert(item: $showDetail) { f in detailAlert(for: f) }
+        .alert(item: $activeAlert, content: alertContent)
         .sheet(item: $fileToRename) { f in renameSheet(for: f) }
         .confirmationDialog("排序方式", isPresented: $showingSortSheet, titleVisibility: .visible) {
             ForEach(WatchPlaylistSortOrder.allCases) { o in
@@ -237,7 +241,7 @@ struct WatchLibraryView: View {
             .contentShape(Rectangle())
             .onTapGesture {
                 if isBad {
-                    showDetail = file
+                    activeAlert = .detail(file)
                 } else {
                     appModel.play(file)
                 }
@@ -246,15 +250,14 @@ struct WatchLibraryView: View {
         .buttonStyle(.plain)
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
             Button(role: .destructive) {
-                fileToDelete = file
-                showingDeleteConfirm = true
+                activeAlert = .deleteConfirm(file)
             } label: { Label("删除", systemImage: "trash") }
             Button {
                 fileToRename = file
             } label: { Label("重命名", systemImage: "pencil") }
                 .tint(.orange)
             Button {
-                showDetail = file
+                activeAlert = .detail(file)
             } label: { Label("信息", systemImage: "info.circle") }
                 .tint(.blue)
         }
@@ -298,10 +301,21 @@ struct WatchLibraryView: View {
 
     // MARK: - Actions
 
-    private func commitDelete() {
-        guard let f = fileToDelete else { return }
-        appModel.delete(f)
-        fileToDelete = nil
+    /// 统一 alert 出口（删除确认 / 文件详情）
+    private func alertContent(for item: LibraryAlert) -> Alert {
+        switch item {
+        case .deleteConfirm(let f):
+            return Alert(
+                title: Text("删除文件"),
+                message: Text("确定要永久删除「\(f.fileName)」吗？"),
+                primaryButton: .destructive(Text("删除")) {
+                    appModel.delete(f)
+                },
+                secondaryButton: .cancel()
+            )
+        case .detail(let f):
+            return detailAlert(for: f)
+        }
     }
 
     private func detailAlert(for f: WatchMediaFile) -> Alert {

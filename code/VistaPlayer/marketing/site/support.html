@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support · 技术支持 — VistaPlayer</title>
+<style>
+  :root { color-scheme: dark; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+                 "Helvetica Neue", "Segoe UI", sans-serif;
+    background: #0b0d12; color: #dfe4ee; line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 24px 96px; }
+  header { text-align: center; margin-bottom: 40px; }
+  .logo { font-size: 15px; letter-spacing: .35em; color: #8b93a7; text-transform: uppercase; }
+  h1 { font-size: 30px; margin: 14px 0 6px; color: #f6f8fc; }
+  .sub { color: #8b93a7; font-size: 15px; }
+  nav { text-align: center; margin: 22px 0 0; font-size: 14px; }
+  nav a { color: #7aa7ff; text-decoration: none; margin: 0 10px; }
+  nav a:hover { text-decoration: underline; }
+  h2 { font-size: 21px; color: #f6f8fc; margin: 44px 0 14px; padding-top: 22px;
+       border-top: 1px solid #232838; }
+  h2:first-of-type { border-top: none; }
+  details { background: #141824; border: 1px solid #232838; border-radius: 14px;
+            padding: 14px 20px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; color: #f6f8fc; font-size: 15px; }
+  details p, details ul { margin: 10px 0 4px; color: #c3cad9; font-size: 15px; }
+  ul { margin-left: 22px; }
+  li { margin: 6px 0; }
+  a { color: #7aa7ff; }
+  code { background: #1d2333; border-radius: 6px; padding: 1px 7px;
+         font-size: 13px; color: #a8c1ff; }
+  .card { background: #141824; border: 1px solid #232838; border-radius: 14px;
+          padding: 18px 22px; margin: 16px 0; }
+  .btn { display: inline-block; background: #3d6fe0; color: #fff; border-radius: 12px;
+         padding: 12px 26px; text-decoration: none; font-weight: 600; margin-top: 6px; }
+  .btn:hover { background: #4d7ef0; text-decoration: none; }
+  footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid #232838;
+           text-align: center; color: #8b93a7; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo">VistaPlayer</div>
+  <h1>Support · 技术支持</h1>
+  <div class="sub">Play anything. Anywhere. · 拖进来，就能播</div>
+  <nav><a href="#en">English</a> · <a href="#zh">简体中文</a> · <a href="privacy.html">Privacy / 隐私政策</a></nav>
+</header>
+
+<!-- ==================== ENGLISH ==================== -->
+<h2 id="en">English</h2>
+
+<p style="color:#c3cad9">VistaPlayer is an all-format video player powered by the mpv engine:
+4K HDR hardware decoding, pixel-perfect ASS/SSA subtitles, dual subtitles, and direct
+streaming from your NAS over SMB/WebDAV. Find answers below, or email us anytime.</p>
+
+<details open>
+  <summary>How do I play videos from my NAS or computer?</summary>
+  <ul>
+    <li>Tap <strong>Add Server</strong> on the home screen and choose <strong>SMB</strong> or
+        <strong>WebDAV</strong>.</li>
+    <li>Enter the host (e.g. <code>192.168.1.10</code> or <code>nas.local</code>), share name
+        or path, and your username/password. Anonymous login is supported for open shares.</li>
+    <li>Browse folders inside the app and tap any file — it streams instantly, no download
+        needed. Seeking works while streaming.</li>
+    <li>Make sure your iPhone/iPad and the server are on the same network, and grant the
+        local-network permission when iOS asks.</li>
+  </ul>
+</details>
+
+<details>
+  <summary>How do I import local files?</summary>
+  <ul>
+    <li><strong>Files app:</strong> save videos into the VistaPlayer folder in Files, or use
+        "Open in VistaPlayer" from any app.</li>
+    <li><strong>AirDrop:</strong> send a video to your device and choose VistaPlayer.</li>
+    <li><strong>WiFi transfer:</strong> use the import option in the app to upload from a
+        browser on the same network.</li>
+  </ul>
+</details>
+
+<details>
+  <summary>My subtitles look garbled or out of sync. What can I do?</summary>
+  <ul>
+    <li>VistaPlayer auto-detects subtitle encoding. If a file still shows garbled text, open
+        subtitle settings during playback and pick the encoding manually (e.g. GBK, Big5,
+        Shift-JIS, UTF-8).</li>
+    <li>External subtitle files with the same name as the video are matched automatically;
+        you can also load one manually from the subtitle panel.</li>
+    <li>Use per-track delay to fix sync, and adjust size, color, position and style per
+        subtitle track.</li>
+  </ul>
+</details>
+
+<details>
+  <summary>How do dual subtitles work?</summary>
+  <p>Open the subtitle panel during playback, pick a primary track and a secondary track —
+  both render on screen at once, each with its own delay and position. Ideal for language
+  learning.</p>
+</details>
+
+<details>
+  <summary>Playback doesn't resume where I left off</summary>
+  <p>VistaPlayer remembers position, audio track and subtitle choice per file. If a video
+  starts from the beginning, check that resume is enabled in <strong>Settings →
+  Playback</strong>, and that the file itself finished loading its history entry (played at
+  least once past the first seconds).</p>
+</details>
+
+<details>
+  <summary>Picture in Picture and background audio</summary>
+  <ul>
+    <li>Swipe up or press home during playback to continue in a floating Picture-in-Picture
+        window.</li>
+    <li>When the app goes to the background, video keeps playing as audio. Control it from
+        the lock screen or Control Center.</li>
+  </ul>
+</details>
+
+<details>
+  <summary>A video won't play or looks wrong</summary>
+  <ul>
+    <li>Update to the latest version of VistaPlayer first.</li>
+    <li>Try toggling hardware decoding in <strong>Settings → Playback</strong>.</li>
+    <li>Still stuck? Email us with the file's format, resolution and where it's stored
+        (local / SMB / WebDAV). A short sample file helps us fix it fastest.</li>
+  </ul>
+</details>
+
+<h3 style="font-size:17px;color:#f6f8fc;margin:34px 0 8px">Contact us</h3>
+<div class="card">
+  <p>Email: <a href="mailto:zfwkqns@gmail.com">zfwkqns@gmail.com</a><br>
+  We usually reply within 1–2 business days. Please include your device model, iOS version
+  and app version (Settings → About).</p>
+  <a class="btn" href="mailto:zfwkqns@gmail.com?subject=VistaPlayer%20Support">Email Support</a>
+</div>
+
+<!-- ==================== 简体中文 ==================== -->
+<h2 id="zh">简体中文</h2>
+
+<p style="color:#c3cad9">VistaPlayer 是一款基于 mpv 内核的万能视频播放器：4K HDR 硬件
+解码、像素级 ASS/SSA 特效字幕、双语字幕同屏，并可通过 SMB/WebDAV 直连 NAS 串流播放。
+常见问题解答如下，也欢迎随时邮件联系我们。</p>
+
+<details open>
+  <summary>如何播放 NAS 或电脑上的视频？</summary>
+  <ul>
+    <li>在首页点击<strong>添加服务器</strong>，选择 <strong>SMB</strong> 或
+        <strong>WebDAV</strong>。</li>
+    <li>填写主机地址（如 <code>192.168.1.10</code> 或 <code>nas.local</code>）、共享名
+        或路径，以及用户名和密码；开放共享可使用匿名登录。</li>
+    <li>在 App 内直接浏览文件夹，点击文件即可串流播放，无需下载，拖动进度条即时跳转。</li>
+    <li>请确保 iPhone/iPad 与服务器处于同一网络，并在 iOS 弹窗中允许局域网访问权限。</li>
+  </ul>
+</details>
+
+<details>
+  <summary>如何导入本地文件？</summary>
+  <ul>
+    <li><strong>文件 App：</strong>把视频存入「文件」中的 VistaPlayer 文件夹，或在任意
+        App 中使用「用 VistaPlayer 打开」。</li>
+    <li><strong>隔空投送：</strong>将视频发送到本设备后选择 VistaPlayer。</li>
+    <li><strong>WiFi 传片：</strong>使用 App 内的导入功能，在同一网络的浏览器中上传。</li>
+  </ul>
+</details>
+
+<details>
+  <summary>字幕乱码或不同步怎么办？</summary>
+  <ul>
+    <li>VistaPlayer 会自动识别字幕编码。若仍出现乱码，可在播放中打开字幕设置，手动
+        选择编码（如 GBK、Big5、Shift-JIS、UTF-8）。</li>
+    <li>与视频同名的外挂字幕会自动匹配，也可在字幕面板中手动加载。</li>
+    <li>可通过逐轨延迟校正不同步；字号、颜色、位置与样式均支持按字幕轨独立调整。</li>
+  </ul>
+</details>
+
+<details>
+  <summary>双语字幕怎么用？</summary>
+  <p>播放中打开字幕面板，分别选择主字幕轨与副字幕轨，两条字幕将同屏显示，并可各自
+  独立调整延迟与位置，非常适合外语学习。</p>
+</details>
+
+<details>
+  <summary>没有从上次位置继续播放</summary>
+  <p>VistaPlayer 会按文件记住播放位置、音轨与字幕选择。若视频从头开始，请检查
+  <strong>设置 → 播放</strong>中的断点续播开关，并确认该文件此前至少播放过一小段
+  （历史记录已生成）。</p>
+</details>
+
+<details>
+  <summary>画中画与后台音频</summary>
+  <ul>
+    <li>播放中上滑返回桌面，即可在悬浮小窗（画中画）中继续观看。</li>
+    <li>App 进入后台后自动切换为纯音频继续播放，可通过锁屏或控制中心控制。</li>
+  </ul>
+</details>
+
+<details>
+  <summary>某个视频无法播放或画面异常</summary>
+  <ul>
+    <li>请先将 VistaPlayer 更新到最新版本。</li>
+    <li>尝试在<strong>设置 → 播放</strong>中切换硬件解码开关。</li>
+    <li>仍未解决？请邮件告知文件格式、分辨率及存储位置（本地 / SMB / WebDAV），如
+        能提供一小段样本文件，我们可以最快定位修复。</li>
+  </ul>
+</details>
+
+<h3 style="font-size:17px;color:#f6f8fc;margin:34px 0 8px">联系我们</h3>
+<div class="card">
+  <p>邮箱：<a href="mailto:zfwkqns@gmail.com">zfwkqns@gmail.com</a><br>
+  通常在 1–2 个工作日内回复。请附上设备型号、iOS 版本与 App 版本（设置 → 关于）。</p>
+  <a class="btn" href="mailto:zfwkqns@gmail.com?subject=VistaPlayer%20Support">发送邮件</a>
+</div>
+
+<footer>
+  © 2026 VistaPlayer · <a href="privacy.html">Privacy Policy / 隐私政策</a>
+</footer>
+
+</div>
+</body>
+</html>

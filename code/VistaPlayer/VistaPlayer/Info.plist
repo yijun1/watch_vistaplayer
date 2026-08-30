@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- §6 横屏：requestGeometryUpdate 校验读取的是基础键（非 ~iphone 变体），
+	     缺失时按仅竖屏处理（UISceneErrorDomain 101） -->
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<!-- §10 上架清单：文件 App 集成与"打开方式"支持 -->
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<!-- §10：加密出口合规——仅用系统 TLS（SecureTransport）与标准 HTTPS/SMB 协议，
+	     属豁免范围；声明后 App Store Connect 不再每次询问 -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<!-- §10：仅对局域网放宽 ATS。NAS 上的 WebDAV 多为 http 且按 IP 直连，
+	     无法按域名配例外；公网请求仍走默认严格 ATS -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<!-- §6 后台音频（INFOPLIST_KEY_ 机制不支持此键，须直接写在 plist） -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
+	<!-- §10：iOS 14+ 局域网权限（SMB/WebDAV 需要） -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>VistaPlayer 需要访问局域网，以发现并播放 SMB / WebDAV 服务器上的媒体文件。</string>
+	<!-- §4/§10：系统"打开方式"注册（Viewer 角色，不抢占默认） -->
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>视频</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.movie</string>
+				<string>public.video</string>
+				<string>public.audiovisual-content</string>
+				<string>public.avi</string>
+				<string>public.mpeg</string>
+				<string>public.mpeg-4</string>
+				<string>public.mpeg-2-transport-stream</string>
+				<string>com.apple.quicktime-movie</string>
+				<string>public.3gpp</string>
+				<string>com.microsoft.windows-media-wmv</string>
+				<string>org.matroska.mkv</string>
+				<string>org.webmproject.webm</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>音频</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.audio</string>
+				<string>public.mp3</string>
+				<string>com.apple.m4a-audio</string>
+				<string>com.microsoft.waveform-audio</string>
+				<string>org.xiph.flac</string>
+				<string>org.xiph.ogg</string>
+			</array>
+		</dict>
+	</array>
+	<!-- 无系统 UTI 的格式：导入 de-facto UTI 并绑定扩展名，
+	     使"打开方式"与文件选择器都能识别 mkv/webm/flac 等 -->
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>org.matroska.mkv</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.movie</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>mkv</string>
+					<string>mka</string>
+					<string>mk3d</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>org.webmproject.webm</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.movie</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>webm</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>org.xiph.flac</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.audio</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>flac</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>org.xiph.ogg</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.audio</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>ogg</string>
+					<string>oga</string>
+					<string>opus</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

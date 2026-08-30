@@ -1,0 +1,25 @@
+# ---- macOS ----
+.DS_Store
+
+# ---- Xcode ----
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+
+# ---- SwiftPM ----
+.build/
+.swiftpm/
+Package.resolved
+
+# ---- Vendor 编译缓存（由 Vendor/scripts/build-mpv-ios.sh 生成，可随时重建）----
+Vendor/src/
+Vendor/build/
+Vendor/dist/
+
+# libmpv.xcframework 体积较大（>100MB 时不入库），可由脚本重新生成：
+#   Vendor/scripts/build-mpv-ios.sh
+Vendor/xcframeworks/
+
+# ---- 参考源码克隆（vlc/mpv/iina 等，仅供本地查阅，不入库）----
+tmp/

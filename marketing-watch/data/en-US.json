@@ -1,0 +1,18 @@
+{
+  "locale": "en-US",
+  "language": "English (U.S.)",
+  "name": "VistaPlayer - Local & Private",
+  "subtitle": "Music & Video on Your Wrist",
+  "promotional_text": "VistaPlayer is a standalone music & video player for Apple Watch. Transfer files from your Mac over Wi-Fi, then play anywhere — no iPhone needed, fully offline.",
+  "description": "VistaPlayer — a standalone music and video player made for Apple Watch.\n\nTransfer your favorite songs and videos from your Mac over Wi-Fi, then leave your iPhone behind: on a run, at the gym, or on the go, your media plays right from your wrist — completely offline.\n\nMADE FOR APPLE WATCH\n• A true standalone watchOS app — no iPhone companion required\n• Clean, minimal dark design tuned for the wrist\n• Digital Crown seeking, quick ±15s skip and tap-to-full-screen video\n\nEASY TRANSFERS FROM YOUR MAC\n• Free companion server for macOS — no accounts, no cloud\n• Browse your Mac's media folders right from the watch\n• Download over local Wi-Fi and keep files on your watch\n\nALL YOUR AUDIO & VIDEO\n• MP3, M4A, AAC, WAV, MP4, MOV and M4V play natively\n• FLAC, OGG and Opus supported through a dedicated audio engine\n• Adjustable playback speed for your favorite tracks\n\nLYRICS ON YOUR WRIST\n• Automatic .lrc lyrics loading\n• Full-screen scrolling lyrics with the current line highlighted\n• Tap the album artwork to dive into lyrics\n\nPLAYLISTS & QUEUE\n• Skip to the next or previous track right from the player\n• Loop the whole list, shuffle, or repeat one song\n• Auto-play the next track — even in the background\n\nKEEP PLAYING ANYWHERE\n• Background audio keeps music going after you leave the app\n• Works fully offline — no connection needed after download\n• No ads, no tracking, no accounts. Your files stay yours.",
+  "keywords": "watch player,music,video,flac,lyrics,offline,playlist,audio,media,mp3,mp4,ogg",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Your Wrist,", "Your Player"]},
+    {"kicker": "MAC → WATCH", "title": ["Transfer", "in Seconds"]},
+    {"kicker": "ALL FORMATS", "title": ["Music & Video", "On the Go"]},
+    {"kicker": "LRC LYRICS", "title": ["Lyrics on", "Your Wrist"]},
+    {"kicker": "PLAYLISTS", "title": ["Queue, Loop", "& Shuffle"]},
+    {"kicker": "OFFLINE", "title": ["Play", "Anywhere"]}
+  ]
+}

@@ -1,0 +1,1 @@
+VistaPlayer, Apple Watch için bağımsız bir müzik ve video oynatıcısıdır. Dosyaları Wi-Fi ile Mac'inizden aktarın, her yerde çalın — iPhone gerekmez, tamamen çevrimdışı.

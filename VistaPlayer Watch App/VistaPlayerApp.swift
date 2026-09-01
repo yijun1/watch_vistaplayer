@@ -28,6 +28,11 @@ struct VistaPlayer_Watch_AppApp: App {
                 .environmentObject(appModel.playlist)
                 // 首页要实时观察播放进度（position 每 0.5s 刷新），player 必须独立注入
                 .environmentObject(appModel.player)
+                // —— 界面语言：locale 驱动格式化，layoutDirection 驱动 RTL（ar/he/ur），
+                //    .id 驱动切换语言后整棵视图树重建（L() 查表即时生效的前提）
+                .environment(\.locale, appModel.settings.appLanguage.locale ?? .autoupdatingCurrent)
+                .environment(\.layoutDirection, appModel.settings.appLanguage.layoutDirection)
+                .id(appModel.settings.appLanguage)
                 // —— item: Binding<WatchMediaFile?> → 当 appModel.selectedPlayFile
                 //    从 nil → 非 nil，SwiftUI 会立刻以"那个非 nil 值"为参数构建 destination。
                 //    同 onChange 先设值再 fullScreenCover 的竞争 100% 消除。
@@ -39,7 +44,14 @@ struct VistaPlayer_Watch_AppApp: App {
                 ) { file in
                     // 这个闭包接收的 file 是当次弹出的"确定非 nil"的 WatchMediaFile，
                     // 不需要 if let，也不会和 onChange 的 @State 快照不同步。
-                    WatchPlayerView(file: file)
+                    // —— NavigationStack + 隐藏 navigationBar：watchOS 26 会给 fullScreenCover
+                    //    自动叠加系统级圆形 ✕ 关闭按钮（top-leading），与 App 自绘的返回/
+                    //    退出按钮重复；包一层 NavigationStack 并隐藏 navigationBar 可去掉它，
+                    //    关闭交互由播放页自己的返回按钮承担。
+                    NavigationStack {
+                        WatchPlayerView(file: file)
+                            .toolbar(.hidden, for: .navigationBar)
+                    }
                         .environmentObject(appModel)
                         .environmentObject(appModel.settings)
                         .environmentObject(appModel.downloader)
@@ -120,6 +132,9 @@ final class WatchAppModel: ObservableObject {
     // MARK: - 初始化
     
     init() {
+        // 恢复用户上次选择的界面语言（运行期查表重定向，须在首次渲染前完成）
+        WatchLocalization.apply(settings.appLanguage)
+
         // 先恢复用户配置的 Mac Server 地址
         serverURL = settings.macServerURL
 
@@ -139,6 +154,17 @@ final class WatchAppModel: ObservableObject {
         // NowPlaying 切歌命令 → 播放队列
         nowPlaying.onNextTrack = { [weak self] in self?.playNext() }
         nowPlaying.onPreviousTrack = { [weak self] in self?.playPrevious() }
+
+        // —— 关键：把 settings 的变更转发为 appModel 的 objectWillChange。
+        //    App body 只观察 appModel（@StateObject），settings（let 属性）自己的
+        //    @Published 变化不会触发 App body 重算，.id(settings.appLanguage) 就不
+        //    会刷新、整树不重建，表现为「切语言不立即生效」。转发后 App body 重算，
+        //    .id 变化 → 整树按新语言重建（apply 已在 appLanguage.didSet 完成）。
+        settings.objectWillChange
+            .sink { [weak self] _ in
+                Task { @MainActor in self?.objectWillChange.send() }
+            }
+            .store(in: &cancellables)
         
         // 激活后台音频会话（如果用户启用）
         if settings.backgroundAudioEnabled {
@@ -231,7 +257,7 @@ final class WatchAppModel: ObservableObject {
         // 损坏文件：先弹报告并阻断起播（防止播放器崩溃/静默失败）
         if let report = integrity(of: file), report.status == .corrupted {
             print("🚫 [App] 拒绝播放损坏文件: \(file.fileName) — \(report.reason ?? "未知")")
-            errorMessage = "文件已损坏：\(report.reason ?? "请在本地列表中删除后重新下载。")"
+            errorMessage = String(format: L("文件已损坏：%@"), report.reason ?? L("请在本地列表中删除后重新下载。"))
             return
         }
 
@@ -270,7 +296,7 @@ final class WatchAppModel: ObservableObject {
     /// 重命名文件：存储层改名（含 manifest 迁移）→ 历史记录按新 id 迁移 → 刷新列表
     func rename(_ file: WatchMediaFile, toNewStem stem: String) {
         guard let newURL = storage.renameFile(file, toNewStem: stem) else {
-            errorMessage = "重命名失败：名称为空或已存在同名文件"
+            errorMessage = L("重命名失败：名称为空或已存在同名文件")
             return
         }
         // 名称没变（无操作）→ 不碰历史
@@ -333,7 +359,7 @@ final class WatchAppModel: ObservableObject {
         guard consecutiveFastEnds < 3 else {
             print("🛑 [App] 连播熔断：连续 \(consecutiveFastEnds) 首秒切，停止自动连播")
             consecutiveFastEnds = 0
-            errorMessage = "多首文件连续播放失败，已停止自动连播"
+            errorMessage = L("多首文件连续播放失败，已停止自动连播")
             return
         }
         print("📚 [App] 播放结束 → 自动连播")
@@ -358,7 +384,7 @@ final class WatchAppModel: ObservableObject {
         }
         if let report = integrity(of: file), report.status == .corrupted {
             print("🚫 [App] 切歌目标已损坏，阻断: \(file.fileName)")
-            errorMessage = "文件已损坏：\(file.fileName)"
+            errorMessage = String(format: L("文件已损坏：%@"), file.fileName)
             return
         }
         print("📚 [App] 切歌 → \(file.fileName)")

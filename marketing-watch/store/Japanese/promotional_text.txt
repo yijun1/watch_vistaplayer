@@ -1,0 +1,1 @@
+VistaPlayer は Apple Watch のためのスタンドアロン音楽・動画プレーヤー。Mac から Wi-Fi で転送すれば、iPhone なしでどこでも完全オフライン再生。

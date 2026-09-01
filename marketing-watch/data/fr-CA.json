@@ -1,0 +1,18 @@
+{
+  "locale": "fr-CA",
+  "language": "French (Canada)",
+  "name": "VistaPlayer - Local et privé",
+  "subtitle": "Musique et vidéo au poignet",
+  "promotional_text": "VistaPlayer est un lecteur musique & vidéo autonome pour Apple Watch. Transférez vos fichiers de votre Mac par Wi-Fi et écoutez-les partout, hors ligne.",
+  "description": "VistaPlayer — un lecteur de musique et de vidéos autonome, conçu pour l'Apple Watch.\n\nTransférez vos chansons et vidéos préférées depuis votre Mac par Wi-Fi, puis laissez votre iPhone à la maison : en courant, au gym ou sur la route, vos médias se jouent directement à votre poignet — complètement hors ligne.\n\nCONÇU POUR L'APPLE WATCH\n• Une vraie appli watchOS autonome — aucun iPhone requis\n• Design sombre et minimal, pensé pour le poignet\n• Défilement à la couronne Digital Crown, saut rapide de ±15 s et vidéo plein écran d'un seul toucher\n\nTRANSFERTS FACILES DEPUIS VOTRE MAC\n• Serveur compagnon gratuit pour macOS — aucun compte, aucun nuage\n• Parcourez les dossiers multimédias de votre Mac depuis la montre\n• Téléchargez par Wi-Fi local et gardez vos fichiers sur la montre\n\nTOUT VOTRE AUDIO ET VOTRE VIDÉO\n• MP3, M4A, AAC, WAV, MP4, MOV et M4V lus nativement\n• FLAC, OGG et Opus pris en charge par un moteur audio dédié\n• Vitesse de lecture ajustable pour vos pièces préférées\n\nPAROLES À VOTRE POIGNET\n• Chargement automatique des paroles .lrc\n• Paroles défilantes en plein écran, avec la ligne en cours surlignée\n• Touchez la pochette d'album pour plonger dans les paroles\n\nLISTES DE LECTURE ET FILE D'ATTENTE\n• Passez à la pièce suivante ou précédente depuis le lecteur\n• Boucle sur toute la liste, lecture aléatoire ou répétition d'une pièce\n• Enchaînement automatique de la pièce suivante — même en arrière-plan\n\nÉCOUTEZ PARTOUT\n• L'audio en arrière-plan garde la musique active après que vous quittez l'appli\n• Fonctionne complètement hors ligne — aucune connexion requise après le téléchargement\n• Aucune pub, aucun pistage, aucun compte. Vos fichiers vous appartiennent.",
+  "keywords": "montre,lecteur,musique,vidéo,flac,paroles,hors ligne,liste de lecture,audio,média,mp3,mp4,ogg",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Au poignet,", "votre lecteur"]},
+    {"kicker": "MAC → WATCH", "title": ["Transfert", "en secondes"]},
+    {"kicker": "TOUS FORMATS", "title": ["Musique, vidéo", "en déplacement"]},
+    {"kicker": "PAROLES LRC", "title": ["Les paroles", "au poignet"]},
+    {"kicker": "LISTES", "title": ["File, boucle", "& aléatoire"]},
+    {"kicker": "HORS LIGNE", "title": ["Écoutez", "partout"]}
+  ]
+}

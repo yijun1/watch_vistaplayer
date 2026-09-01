@@ -1,0 +1,18 @@
+{
+  "locale": "pt-PT",
+  "language": "Portuguese (Portugal)",
+  "name": "VistaPlayer - Local e seguro",
+  "subtitle": "Música e vídeo no pulso",
+  "promotional_text": "O VistaPlayer é um leitor de música e vídeo independente para Apple Watch. Transfira ficheiros do Mac por Wi-Fi e ouça em qualquer lugar — sem iPhone, totalmente offline.",
+  "description": "VistaPlayer — um leitor de música e vídeo independente, feito para o Apple Watch.\n\nTransfira as suas músicas e vídeos favoritos do Mac por Wi-Fi e deixe o iPhone em casa: na corrida, no ginásio ou em viagem, a sua multimédia toca diretamente no pulso — totalmente offline.\n\nFEITO PARA O APPLE WATCH\n• Uma app watchOS verdadeiramente independente — sem app de iPhone\n• Design escuro, simples e minimalista, pensado para o pulso\n• Navegação com a Digital Crown, saltos rápidos de ±15 s e vídeo em ecrã inteiro com um toque\n\nTRANSFERÊNCIAS FÁCEIS A PARTIR DO SEU MAC\n• Servidor complementar gratuito para macOS — sem contas, sem nuvem\n• Explore as pastas de multimédia do Mac diretamente no relógio\n• Descarregue pela rede Wi-Fi local e guarde os ficheiros no relógio\n\nTODO O SEU ÁUDIO E VÍDEO\n• MP3, M4A, AAC, WAV, MP4, MOV e M4V reproduzidos nativamente\n• FLAC, OGG e Opus através de um motor de áudio dedicado\n• Velocidade de reprodução ajustável para as suas faixas favoritas\n\nLETRAS NO SEU PULSO\n• Carregamento automático de letras .lrc\n• Letras em ecrã inteiro com a linha atual realçada\n• Toque na capa do álbum para mergulhar nas letras\n\nPLAYLISTS E FILA\n• Salte para a faixa seguinte ou anterior diretamente no leitor\n• Repita a lista inteira, reproduza aleatoriamente ou repita uma música\n• Reprodução automática da faixa seguinte — mesmo em segundo plano\n\nCONTINUE A OUVIR EM QUALQUER LUGAR\n• O áudio em segundo plano mantém a música a tocar depois de sair da app\n• Funciona totalmente offline — sem ligação após a transferência\n• Sem anúncios, sem rastreio, sem contas. Os seus ficheiros são seus.",
+  "keywords": "leitor,música,vídeo,flac,letras,offline,playlist,áudio,ficheiros,mp3,mp4,ogg",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["O seu pulso,", "o seu leitor"]},
+    {"kicker": "MAC → WATCH", "title": ["Transfira", "em segundos"]},
+    {"kicker": "FORMATOS", "title": ["Música e vídeo", "onde quiser"]},
+    {"kicker": "LETRAS LRC", "title": ["Letras no", "seu pulso"]},
+    {"kicker": "PLAYLISTS", "title": ["Fila, loop", "e aleatório"]},
+    {"kicker": "OFFLINE", "title": ["Ouça em", "qualquer lugar"]}
+  ]
+}

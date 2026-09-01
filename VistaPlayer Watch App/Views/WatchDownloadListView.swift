@@ -23,19 +23,19 @@ struct WatchDownloadListView: View {
                 } header: {
                     Text("Mac Server")
                 } footer: {
-                    Text("在 Mac 上启动：python3 -m http.server 8000")
+                    Text(L("在 Mac 上启动：python3 -m http.server 8000"))
                         .font(.caption2)
                 }
                 
                 // 扫描结果
                 Section {
                     if remoteFiles.isEmpty && !isScanning {
-                        Text("尚未扫描 Mac Server")
+                        Text(L("尚未扫描 Mac Server"))
                             .foregroundStyle(.secondary)
                     } else if isScanning {
                         HStack {
                             ProgressView()
-                            Text("扫描中...")
+                            Text(L("扫描中..."))
                         }
                     } else if let error = scanError {
                         Text(error)
@@ -48,13 +48,13 @@ struct WatchDownloadListView: View {
                         }
                     }
                 } header: {
-                    Text("远端文件")
+                    Text(L("远端文件"))
                 }
                 
                 // 下载中
                 Section {
                     if downloader.tasks.isEmpty {
-                        Text("没有下载任务")
+                        Text(L("没有下载任务"))
                             .foregroundStyle(.secondary)
                     } else {
                         ForEach(downloader.tasks) { task in
@@ -62,10 +62,10 @@ struct WatchDownloadListView: View {
                         }
                     }
                 } header: {
-                    Text("下载任务")
+                    Text(L("下载任务"))
                 }
             }
-            .navigationTitle("下载")
+            .navigationTitle(L("下载"))
             .navigationBarTitleDisplayMode(.inline)
         }
     }
@@ -81,14 +81,14 @@ struct WatchDownloadListView: View {
                 if let url = appModel.settings.macServerURL {
                     Text(url.absoluteString)
                         .font(.caption)
-                    Text("点击扫描 Mac Server 文件")
+                    Text(L("点击扫描 Mac Server 文件"))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 } else {
-                    Text("未配置")
+                    Text(L("未配置"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Text("去设置页输入 Mac Server 地址")
+                    Text(L("去设置页输入 Mac Server 地址"))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
@@ -172,12 +172,12 @@ struct WatchDownloadListView: View {
                     HStack(spacing: 3) {
                         ProgressView()
                             .scaleEffect(0.6)
-                        Text("下载中")
+                        Text(L("下载中"))
                             .font(.caption2)
                     }
                     .foregroundStyle(.secondary)
                 case .downloaded:
-                    Label("已下载", systemImage: "checkmark.circle.fill")
+                    Label(L("已下载"), systemImage: "checkmark.circle.fill")
                         .font(.caption2)
                         .foregroundStyle(.green)
                 }
@@ -210,7 +210,7 @@ struct WatchDownloadListView: View {
             HStack {
                 Image(systemName: "arrow.down.circle.fill")
                     .foregroundStyle(pending > 0 ? Color.orange : Color.secondary)
-                Text(pending > 0 ? "下载全部音视频（\(pending) 个）" : "全部已下载")
+                Text(pending > 0 ? String(format: L("下载全部音视频（%lld 个）"), pending) : L("全部已下载"))
                     .font(.caption)
                     .foregroundStyle(pending > 0 ? WatchTheme.textPrimary : WatchTheme.textTertiary)
                 Spacer()
@@ -265,7 +265,7 @@ struct WatchDownloadListView: View {
                         remoteFiles = wrapper.items.filter { !$0.isDirectory }
                         isScanning = false
                         if remoteFiles.isEmpty {
-                            scanError = "Mac Server 上没有可播放的媒体文件"
+                            scanError = L("Mac Server 上没有可播放的媒体文件")
                         }
                     }
                     return
@@ -288,18 +288,18 @@ struct WatchDownloadListView: View {
                     remoteFiles = files
                     isScanning = false
                     if remoteFiles.isEmpty {
-                        scanError = "无法解析服务器内容。Mac Server 推荐使用 VistaPlayer 配套脚本。"
+                        scanError = L("无法解析服务器内容。Mac Server 推荐使用 VistaPlayer 配套脚本。")
                     }
                 }
             } else {
                 await MainActor.run {
-                    scanError = "服务器返回错误"
+                    scanError = L("服务器返回错误")
                     isScanning = false
                 }
             }
         } catch {
             await MainActor.run {
-                scanError = "连接失败：\(error.localizedDescription)"
+                scanError = String(format: L("连接失败：%@"), error.localizedDescription)
                 isScanning = false
             }
         }
@@ -403,7 +403,7 @@ private struct DownloadTaskRow: View {
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
             } else if case .completed = task.state {
-                Text("下载完成")
+                Text(L("下载完成"))
                     .font(.caption2)
                     .foregroundStyle(.green)
             } else if case .failed(let error) = task.state {

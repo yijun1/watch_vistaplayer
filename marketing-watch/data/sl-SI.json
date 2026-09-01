@@ -1,0 +1,18 @@
+{
+  "locale": "sl-SI",
+  "language": "Slovenian",
+  "name": "VistaPlayer - Lokalno in čisto",
+  "subtitle": "Glasba in video na zapestju",
+  "promotional_text": "VistaPlayer je samostojni predvajalnik glasbe in videa za Apple Watch. Prenesite datoteke z Maca prek Wi-Fi in predvajajte kjerkoli — brez iPhona in brez povezave.",
+  "description": "VistaPlayer — samostojni predvajalnik glasbe in videa, ustvarjen za Apple Watch.\n\nPrenesite priljubljene pesmi in videoposnetke z Maca prek Wi-Fi in pustite iPhone doma: na teku, v telovadnici ali na poti se vaši mediji predvajajo kar z zapestja — popolnoma brez povezave.\n\nUSTVARJEN ZA APPLE WATCH\n• Prava samostojna aplikacija watchOS — brez spremljevalnega iPhona\n• Čista, minimalistična temna zasnova, prilagojena zapestju\n• Iskanje s krono Digital Crown, hiter preskok ±15 s in video na cel zaslon z dotikom\n\nPREPROST PRENOS Z MACA\n• Brezplačen spremljevalni strežnik za macOS — brez računov, brez oblaka\n• Brskajte po medijskih mapah na Macu kar z ure\n• Prenesite prek lokalnega Wi-Fi in imejte datoteke na uri\n\nVSA VAŠA GLASBA IN VIDEO\n• MP3, M4A, AAC, WAV, MP4, MOV in M4V se predvajajo izvirno\n• FLAC, OGG in Opus prek namenskega zvočnega mehanizma\n• Nastavljiva hitrost predvajanja vaših priljubljenih skladb\n\nBESEDLA PESMI NA ZAPESTJU\n• Samodejno nalaganje besedil .lrc\n• Drsna besedila na cel zaslon z označeno trenutno vrstico\n• Dotaknite se ovitka albuma in se potopite v besedila\n\nSEZNAMI PREDVAJANJA IN ČAKALNA VRSTA\n• Preskočite na naslednjo ali prejšnjo skladbo kar iz predvajalnika\n• Ponavljajte cel seznam, naključno predvajanje ali eno pesem\n• Samodejno predvajajte naslednjo skladbo — tudi v ozadju\n\nPREDVAJAJTE KJERKOLI\n• Zvok v ozadju predvaja glasbo tudi po izhodu iz aplikacije\n• Deluje popolnoma brez povezave — po prenosu povezava ni potrebna\n• Brez oglasov, brez sledenja, brez računov. Vaše datoteke ostanejo vaše.",
+  "keywords": "predvajalnik,glasba,video,flac,besedila,offline,seznam,zvok,mp3,mp4,ogg,watch",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Zapestje,", "predvajalnik"]},
+    {"kicker": "MAC → WATCH", "title": ["Prenos", "v sekundah"]},
+    {"kicker": "VSI FORMATI", "title": ["Glasba, video", "na poti"]},
+    {"kicker": "BESEDLA LRC", "title": ["Besedila pesmi", "na zapestju"]},
+    {"kicker": "SEZNAMI", "title": ["Vrsta, zanka", "naključno"]},
+    {"kicker": "OFFLINE", "title": ["Predvajajte", "kjerkoli"]}
+  ]
+}

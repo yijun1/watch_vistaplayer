@@ -49,11 +49,11 @@ struct WatchVolumeView: View {
             .frame(height: 6)
             .padding(.horizontal, 16)
 
-            Text("转动表冠调节")
+            Text(L("转动表冠调节"))
                 .font(.system(size: 10, weight: .medium))
                 .foregroundStyle(WatchTheme.textTertiary)
 
-            Button("完成") { dismiss() }
+            Button(L("完成")) { dismiss() }
                 .tint(WatchTheme.accent)
         }
         .padding(.top, 4)

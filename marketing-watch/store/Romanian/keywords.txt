@@ -1,0 +1,1 @@
+player,muzică,video,flac,versuri,offline,playlist,audio,media,mp3,mp4,ogg

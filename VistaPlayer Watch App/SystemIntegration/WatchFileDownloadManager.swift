@@ -206,7 +206,7 @@ extension WatchFileDownloadManager: URLSessionDownloadDelegate {
 
                 Task { @MainActor in
                     guard let task = tasks.first(where: { $0.task === downloadTask }) else { return }
-                    let desc = "下载后大小不匹配（服务器期望 \(expectedBytes)，实际 \(actualBytes)）"
+                    let desc = String(format: L("下载后大小不匹配（服务器期望 %lld，实际 %lld）"), expectedBytes, actualBytes)
                     task.state = .failed(error: NSError(domain: "VistaPlayer.Integrity",
                                                         code: 1001,
                                                         userInfo: [NSLocalizedDescriptionKey: desc]))
@@ -235,7 +235,7 @@ extension WatchFileDownloadManager: URLSessionDownloadDelegate {
 
                 Task { @MainActor in
                     guard let task = tasks.first(where: { $0.task === downloadTask }) else { return }
-                    let desc = "容器校验失败：\(why ?? "未知格式")"
+                    let desc = String(format: L("容器校验失败：%@"), why ?? L("未知格式"))
                     task.state = .failed(error: NSError(domain: "VistaPlayer.Integrity",
                                                         code: 1002,
                                                         userInfo: [NSLocalizedDescriptionKey: desc]))

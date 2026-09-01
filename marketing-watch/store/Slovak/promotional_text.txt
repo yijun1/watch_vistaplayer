@@ -1,0 +1,1 @@
+VistaPlayer je samostatný hudobný a video prehrávač pre Apple Watch. Preneste súbory z Macu cez Wi-Fi a prehrávajte kdekoľvek — bez iPhonu, úplne offline.

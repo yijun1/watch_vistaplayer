@@ -1,0 +1,18 @@
+{
+  "locale": "da",
+  "language": "Danish",
+  "name": "VistaPlayer - Lokal og privat",
+  "subtitle": "Musik og video på håndleddet",
+  "promotional_text": "VistaPlayer er en selvstændig musik- og videoafspiller til Apple Watch. Overfør filer fra din Mac via Wi-Fi, og afspil overalt — uden iPhone, helt offline.",
+  "description": "VistaPlayer — en selvstændig musik- og videoafspiller skabt til Apple Watch.\n\nOverfør dine yndlingssange og -videoer fra din Mac via Wi-Fi, og lad iPhonen blive hjemme: på løbeturen, i fitnesscentret eller på farten afspilles dine medier direkte fra håndleddet — helt offline.\n\nSKABT TIL APPLE WATCH\n• En ægte selvstændig watchOS-app — ingen iPhone ledsager nødvendig\n• Rent, minimalistisk mørkt design tilpasset håndleddet\n• Søgning med Digital Crown, hurtig ±15s spring og tryk for fuldskærmsvideo\n\nNEM OVERFØRSEL FRA DIN MAC\n• Gratis ledsageserver til macOS — ingen konti, ingen sky\n• Gennemse din Macs mediemapper direkte fra uret\n• Download via lokalt Wi-Fi og gem filerne på uret\n\nALT DIN LYD OG VIDEO\n• MP3, M4A, AAC, WAV, MP4, MOV og M4V afspilles direkte\n• FLAC, OGG og Opus understøttes af en dedikeret lydmotor\n• Justerbar afspilningshastighed til dine yndlingsnumre\n\nSANGTEKSTER PÅ HÅNDLEDDET\n• Automatisk indlæsning af .lrc-sangtekster\n• Fuldskærms rullende sangtekster med den aktuelle linje fremhævet\n• Tryk på albumbilledet for at dykke ned i sangteksterne\n\nPLAYLISTER OG KØ\n• Spring til næste eller forrige nummer direkte i afspilleren\n• Gentag hele listen, bland, eller gentag én sang\n• Afspil automatisk næste nummer — også i baggrunden\n\nBLIV VED MED AT AFSPILLE OVERALT\n• Baggrundslyd lader musikken fortsætte, når du forlader appen\n• Fungerer helt offline — ingen forbindelse nødvendig efter download\n• Ingen reklamer, ingen sporing, ingen konti. Dine filer forbliver dine.",
+  "keywords": "ur afspiller,musik,video,flac,sangtekster,offline,playliste,lyd,medier,mp3,mp4,ogg",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Dit håndled,", "din afspiller"]},
+    {"kicker": "MAC → UR", "title": ["Overfør", "på få sekunder"]},
+    {"kicker": "ALLE FORMATER", "title": ["Musik og video", "på farten"]},
+    {"kicker": "LRC-TEKSTER", "title": ["Sangtekster på", "dit håndled"]},
+    {"kicker": "PLAYLISTER", "title": ["Kø, gentag", "& bland"]},
+    {"kicker": "OFFLINE", "title": ["Afspil", "overalt"]}
+  ]
+}

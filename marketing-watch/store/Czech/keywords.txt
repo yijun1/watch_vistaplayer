@@ -1,0 +1,1 @@
+přehrávač,hudba,video,texty písní,offline,playlist,zvuk,watch,mp3,flac

@@ -80,16 +80,16 @@ struct WatchLibraryView: View {
         .background(WatchTheme.background.ignoresSafeArea())
         .onAppear { applyPreferredFilter() }
         .onChange(of: preferredFilter) { _, _ in applyPreferredFilter() }
-        .searchable(text: $playlist.searchText, placement: .automatic, prompt: "搜索文件名")
+        .searchable(text: $playlist.searchText, placement: .automatic, prompt: L("搜索文件名"))
         .alert(item: $activeAlert, content: alertContent)
         .sheet(item: $fileToRename) { f in renameSheet(for: f) }
-        .confirmationDialog("排序方式", isPresented: $showingSortSheet, titleVisibility: .visible) {
+        .confirmationDialog(L("排序方式"), isPresented: $showingSortSheet, titleVisibility: .visible) {
             ForEach(WatchPlaylistSortOrder.allCases) { o in
-                Button("\(o.title)\(playlist.sortOrder == o ? "（当前）" : "")") {
+                Button("\(o.title)\(playlist.sortOrder == o ? L("（当前）") : "")") {
                     playlist.sortOrder = o
                 }
             }
-            Button("取消", role: .cancel) {}
+            Button(L("取消"), role: .cancel) {}
         }
     }
 
@@ -99,7 +99,7 @@ struct WatchLibraryView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                Text(preferredFilter == .all ? "媒体库" : preferredFilter.title)
+                Text(preferredFilter == .all ? L("媒体库") : preferredFilter.title)
                     .font(.system(size: 15, weight: .bold, design: .rounded))
                     .foregroundStyle(WatchTheme.textPrimary)
                 Spacer()
@@ -124,7 +124,7 @@ struct WatchLibraryView: View {
             }
 
             // 数量一行带过（替代旧的重徽标统计）
-            Text("\(rows.count) 个文件")
+            Text(String(format: L("%lld 个文件"), rows.count))
                 .font(.system(size: 9, weight: .medium, design: .rounded))
                 .foregroundStyle(WatchTheme.textTertiary)
                 .padding(.horizontal, 2)
@@ -164,10 +164,10 @@ struct WatchLibraryView: View {
             Image(systemName: preferredFilter.symbol)
                 .font(.system(size: 28, weight: .light))
                 .foregroundStyle(WatchTheme.textTertiary)
-            Text("这里还没有\(preferredFilter.title)文件")
+            Text(String(format: L("这里还没有%@文件"), preferredFilter.title))
                 .font(.system(size: 12, weight: .bold, design: .rounded))
                 .foregroundStyle(WatchTheme.textSecondary)
-            Text("在「下载」页从 Mac 服务器下载，\n完成后会自动出现在这里")
+            Text(L("在「下载」页从 Mac 服务器下载，\n完成后会自动出现在这里"))
                 .font(.system(size: 10, weight: .medium))
                 .foregroundStyle(WatchTheme.textTertiary)
                 .multilineTextAlignment(.center)
@@ -251,14 +251,14 @@ struct WatchLibraryView: View {
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
             Button(role: .destructive) {
                 activeAlert = .deleteConfirm(file)
-            } label: { Label("删除", systemImage: "trash") }
+            } label: { Label(L("删除"), systemImage: "trash") }
             Button {
                 fileToRename = file
-            } label: { Label("重命名", systemImage: "pencil") }
+            } label: { Label(L("重命名"), systemImage: "pencil") }
                 .tint(.orange)
             Button {
                 activeAlert = .detail(file)
-            } label: { Label("信息", systemImage: "info.circle") }
+            } label: { Label(L("信息"), systemImage: "info.circle") }
                 .tint(.blue)
         }
     }
@@ -269,26 +269,26 @@ struct WatchLibraryView: View {
     private func renameSheet(for file: WatchMediaFile) -> some View {
         let ext = (file.filePath as NSString).pathExtension
         VStack(spacing: 10) {
-            Text("重命名")
+            Text(L("重命名"))
                 .font(.system(size: 14, weight: .bold, design: .rounded))
                 .foregroundStyle(WatchTheme.textPrimary)
 
-            TextField("文件名", text: $renameText)
+            TextField(L("文件名"), text: $renameText)
 
             if !ext.isEmpty {
-                Text("扩展名 .\(ext) 保持不变")
+                Text(String(format: L("扩展名 .%@ 保持不变"), ext))
                     .font(.system(size: 9, weight: .medium))
                     .foregroundStyle(WatchTheme.textTertiary)
             }
 
-            Button("保存") {
+            Button(L("保存")) {
                 appModel.rename(file, toNewStem: renameText)
                 fileToRename = nil
             }
             .disabled(renameText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             .tint(WatchTheme.accent)
 
-            Button("取消", role: .cancel) {
+            Button(L("取消"), role: .cancel) {
                 fileToRename = nil
             }
         }
@@ -306,9 +306,9 @@ struct WatchLibraryView: View {
         switch item {
         case .deleteConfirm(let f):
             return Alert(
-                title: Text("删除文件"),
-                message: Text("确定要永久删除「\(f.fileName)」吗？"),
-                primaryButton: .destructive(Text("删除")) {
+                title: Text(L("删除文件")),
+                message: Text(String(format: L("确定要永久删除「%@」吗？"), f.fileName)),
+                primaryButton: .destructive(Text(L("删除"))) {
                     appModel.delete(f)
                 },
                 secondaryButton: .cancel()
@@ -322,33 +322,33 @@ struct WatchLibraryView: View {
         let report = appModel.integrity(of: f)
         let entry = appModel.history.entry(for: f)
         var msg: [String] = []
-        msg.append("路径：\((f.filePath as NSString).lastPathComponent)")
-        msg.append("大小：\(f.formattedSize)")
-        msg.append("类型：\(f.mediaType.rawValue.uppercased())")
+        msg.append(String(format: L("路径：%@"), (f.filePath as NSString).lastPathComponent))
+        msg.append(String(format: L("大小：%@"), f.formattedSize))
+        msg.append(String(format: L("类型：%@"), f.mediaType.rawValue.uppercased()))
         if let e = entry {
-            msg.append("断点：\(hm(e.position)) / \(hm(e.duration))")
+            msg.append(String(format: L("断点：%@ / %@"), hm(e.position), hm(e.duration)))
         }
         if let r = report {
-            msg.append("完整性：\(r.shortLabel)\(r.reason.map { "（\($0)）" } ?? "")")
+            msg.append(String(format: L("完整性：%@%@"), r.shortLabel, r.reason.map { String(format: L("（%@）"), $0) } ?? ""))
         }
         let isBad = report?.status == .corrupted
         if isBad {
             return Alert(
                 title: Text(f.fileName),
                 message: Text(msg.joined(separator: "\n")),
-                primaryButton: .destructive(Text("删除文件"), action: {
+                primaryButton: .destructive(Text(L("删除文件")), action: {
                     appModel.delete(f)
                 }),
-                secondaryButton: .cancel(Text("关闭"))
+                secondaryButton: .cancel(Text(L("关闭")))
             )
         } else {
             return Alert(
                 title: Text(f.fileName),
                 message: Text(msg.joined(separator: "\n")),
-                primaryButton: .default(Text("立即播放"), action: {
+                primaryButton: .default(Text(L("立即播放")), action: {
                     appModel.play(f)
                 }),
-                secondaryButton: .cancel(Text("关闭"))
+                secondaryButton: .cancel(Text(L("关闭")))
             )
         }
     }

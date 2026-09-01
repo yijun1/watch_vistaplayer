@@ -16,22 +16,22 @@ struct WatchRootView: View {
         TabView {
             WatchHomeView()
                 .tabItem {
-                    Label("播放", systemImage: "play.rectangle.on.rectangle")
+                    Label(L("播放"), systemImage: "play.rectangle.on.rectangle")
                 }
 
             WatchLibraryView(preferredFilter: .all)
                 .tabItem {
-                    Label("媒体库", systemImage: "square.stack.3d.up")
+                    Label(L("媒体库"), systemImage: "square.stack.3d.up")
                 }
 
             WatchDownloadListView()
                 .tabItem {
-                    Label("下载", systemImage: "arrow.down.circle")
+                    Label(L("下载"), systemImage: "arrow.down.circle")
                 }
 
             WatchSettingsView()
                 .tabItem {
-                    Label("设置", systemImage: "gearshape")
+                    Label(L("设置"), systemImage: "gearshape")
                 }
         }
         .tabViewStyle(.page)

@@ -1,0 +1,18 @@
+{
+  "locale": "hu",
+  "language": "Hungarian",
+  "name": "VistaPlayer - Helyi és privát",
+  "subtitle": "Zene és videó a csuklódon",
+  "promotional_text": "A VistaPlayer önálló zene- és videólejátszó Apple Watchra. Vidd át a fájlokat a Macről Wi-fin, aztán játssz le bármit bárhol — iPhone nélkül, teljesen offline.",
+  "description": "A VistaPlayer egy önálló zene- és videólejátszó, kifejezetten Apple Watchra.\n\nVidd át kedvenc dalaidat és videóidat a Macről Wi-fin keresztül, aztán hagyd otthon az iPhone-t: futás közben, az edzőteremben vagy út közben a médiád közvetlenül a csuklódról szól — teljesen offline.\n\nAPPLE WATCHRA TERVEZVE\n• Igazi, önálló watchOS app — iPhone-kísérő nélkül\n• Letisztult, minimál sötét dizájn, a csuklóhoz hangolva\n• Keresés a Digital Crownnal, gyors ±15 mp-es ugrás, videó teljes képernyőn egy koppintással\n\nEGYSZERŰ ÁTVITEL MACRŐL\n• Ingyenes macOS kísérőszerver — se fiók, se felhő\n• A Mac médiamappái közvetlenül az óráról böngészhetők\n• Tölts le helyi Wi-fin, és tartsd a fájlokat az órádon\n\nMINDEN AUDIÓD ÉS VIDEÓD\n• MP3, M4A, AAC, WAV, MP4, MOV és M4V natív lejátszással\n• FLAC, OGG és Opus támogatás dedikált hangmotorral\n• Állítható lejátszási sebesség a kedvenc számaidhoz\n\nDALSZÖVEG A CSUKLÓDON\n• Automatikus .lrc dalszöveg-betöltés\n• Teljes képernyős, görögő dalszöveg, az aktuális sor kiemelve\n• Koppints az albumborítóra, és merülj el a dalszövegben\n\nLEJÁTSZÁSI LISTÁK ÉS SOR\n• Ugorj a következő vagy az előző számra közvetlenül a lejátszóból\n• Ismételd az egész listát, keverj, vagy ismételj egy dalt\n• A következő szám automatikusan indul — még háttérben is\n\nJÁTSSZ BÁRHOL TOVÁBB\n• A háttérhang az app elhagyása után is szól\n• Teljesen offline működik — letöltés után nincs szükség kapcsolatra\n• Nincs reklám, nincs követés, nincs fiók. A fájljaid a tieid maradnak.",
+  "keywords": "zene,videó,lejátszó,dalszöveg,offline,lista,óra,audio,mp3,flac,mp4,ogg",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["A csuklód,", "a lejátszód"]},
+    {"kicker": "MAC → WATCH", "title": ["Átvitel", "másodpercben"]},
+    {"kicker": "FORMÁTUMOK", "title": ["Zene és videó", "út közben"]},
+    {"kicker": "LRC DALSZÖVEG", "title": ["Dalszöveg", "a csuklódon"]},
+    {"kicker": "LEJÁTSZÁSLISTA", "title": ["Sor, ismétlés,", "keverés"]},
+    {"kicker": "OFFLINE", "title": ["Játssz", "bárhol"]}
+  ]
+}

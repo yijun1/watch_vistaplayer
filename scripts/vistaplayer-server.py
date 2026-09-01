@@ -25,21 +25,20 @@ import socket
 import sys
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
+from urllib.parse import unquote
 
 
-# VistaPlayer 支持的媒体文件扩展名
-MEDIA_EXTENSIONS = {
-    # 视频（AVPlayer 原生）
-    ".mp4", ".m4v", ".mov",
-    # 音频（AVPlayer 原生）
-    ".mp3", ".m4a", ".aac", ".wav", ".m4b",
-}
+# VistaPlayer 支持的媒体文件扩展名（AVPlayer 原生）
+VIDEO_EXTENSIONS = {".mp4", ".m4v", ".mov", ".3gp"}
+AUDIO_EXTENSIONS = {".mp3", ".m4a", ".aac", ".wav", ".m4b"}
 
 # 可以尝试但非原生的格式（提示转码）
-EXTENDED_EXTENSIONS = {
-    ".mkv", ".avi", ".flv", ".webm", ".ts", ".m2ts", ".vob", ".3gp",
-    ".flac", ".ogg", ".opus", ".wma", ".ape",
-}
+EXTENDED_VIDEO_EXTENSIONS = {".mkv", ".avi", ".flv", ".webm", ".ts", ".m2ts", ".vob"}
+EXTENDED_AUDIO_EXTENSIONS = {".flac", ".ogg", ".opus", ".wma", ".ape"}
+
+# 着陆页统计用：全部媒体扩展名
+ALL_MEDIA_EXTENSIONS = (VIDEO_EXTENSIONS | AUDIO_EXTENSIONS
+                        | EXTENDED_VIDEO_EXTENSIONS | EXTENDED_AUDIO_EXTENSIONS)
 
 
 def get_local_ip() -> str:
@@ -85,47 +84,53 @@ class VistaPlayerHandler(SimpleHTTPRequestHandler):
     def serve_api_files(self):
         """返回 JSON 格式文件列表"""
         query_path = self.path.split("?")[0]  # 去掉 query params
-        
+
         # 如果是 /api/files，列出根目录
         relative = ""
         if query_path.startswith("/api/files/"):
-            relative = query_path[len("/api/files/"):]
-        
-        target_dir = self.root_dir / relative
+            # URL 解码（客户端按 percent-encoding 编码中文/空格文件名）
+            relative = unquote(query_path[len("/api/files/"):])
+
+        target_dir = (self.root_dir / relative).resolve()
+        # 路径穿越防护：解析后的绝对路径必须仍在根目录内
+        root_resolved = self.root_dir.resolve()
+        if target_dir != root_resolved and root_resolved not in target_dir.parents:
+            self.send_json({"error": "Forbidden"}, status=403)
+            return
         if not target_dir.is_dir():
             self.send_json({"error": "Not a directory"}, status=404)
             return
-        
+
         items = []
         try:
             for entry in sorted(target_dir.iterdir()):
                 if entry.name.startswith("."):
                     continue  # 跳过隐藏文件
-                
+
                 stat = entry.stat()
                 is_dir = entry.is_dir()
                 ext = entry.suffix.lower()
-                
+
                 item = {
                     "name": entry.name,
                     "path": f"/{relative}/{entry.name}" if relative else f"/{entry.name}",
                     "isDirectory": is_dir,
                 }
-                
+
                 if not is_dir:
                     item["size"] = stat.st_size
                     item["modifiedAt"] = int(stat.st_mtime)
                     item["mediaType"] = (
-                        "video" if ext in MEDIA_EXTENSIONS else
-                        "audio" if ext in EXTENDED_EXTENSIONS else
+                        "video" if ext in VIDEO_EXTENSIONS or ext in EXTENDED_VIDEO_EXTENSIONS else
+                        "audio" if ext in AUDIO_EXTENSIONS or ext in EXTENDED_AUDIO_EXTENSIONS else
                         "unknown"
                     )
-                
+
                 items.append(item)
         except PermissionError:
             self.send_json({"error": "Permission denied"}, status=403)
             return
-        
+
         self.send_json({"path": f"/{relative}", "items": items})
 
     def serve_api_server(self):
@@ -153,11 +158,11 @@ class VistaPlayerHandler(SimpleHTTPRequestHandler):
         """返回简单的说明页"""
         media_count = sum(
             1 for f in self.root_dir.rglob("*")
-            if f.suffix.lower() in MEDIA_EXTENSIONS and f.is_file()
+            if f.suffix.lower() in ALL_MEDIA_EXTENSIONS and f.is_file()
         )
         total_size = sum(
             f.stat().st_size for f in self.root_dir.rglob("*")
-            if f.suffix.lower() in MEDIA_EXTENSIONS and f.is_file()
+            if f.suffix.lower() in ALL_MEDIA_EXTENSIONS and f.is_file()
         )
         
         html = f"""<!DOCTYPE html>

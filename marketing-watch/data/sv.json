@@ -1,0 +1,18 @@
+{
+  "locale": "sv",
+  "language": "Swedish",
+  "name": "VistaPlayer - Lokal & privat",
+  "subtitle": "Musik och video på handleden",
+  "promotional_text": "VistaPlayer är en fristående musik- och videospelare för Apple Watch. Överför filer från din Mac via Wi-Fi och spela var som helst — utan iPhone, helt offline.",
+  "description": "VistaPlayer — en fristående musik- och videospelare skapad för Apple Watch.\n\nÖverför dina favoritlåtar och videor från din Mac via Wi-Fi och lämna iPhone hemma: på löpturen, på gymmet eller på språng spelas dina medier direkt från handleden — helt offline.\n\nSKAPAD FÖR APPLE WATCH\n• En äkta fristående watchOS-app — ingen iPhone krävs\n• Ren, minimalistisk mörk design anpassad för handleden\n• Sök med Digital Crown, snabba hopp ±15 s och video i helskärm med en tryckning\n\nENKLA ÖVERFÖRINGAR FRÅN DIN MAC\n• Gratis medföljande server för macOS — inga konton, inget moln\n• Bläddra i Macens mediamappar direkt från klockan\n• Ladda ner över lokalt Wi-Fi och behåll filerna på klockan\n\nALL DIN MUSIK OCH VIDEO\n• MP3, M4A, AAC, WAV, MP4, MOV och M4V spelas direkt\n• FLAC, OGG och Opus via en dedikerad ljudmotor\n• Justerbar uppspelningshastighet för dina favoritlåtar\n\nLÅTTEXTER PÅ HANDLEDEN\n• Automatisk inläsning av .lrc-texter\n• Rullande texter i helskärm med aktuell rad markerad\n• Tryck på albumomslaget och försvinn in i texterna\n\nSPELLISTOR OCH KÖ\n• Hoppa till nästa eller föregående spår direkt i spelaren\n• Upprepa hela listan, slumpa eller upprepa en låt\n• Spela nästa spår automatiskt — även i bakgrunden\n\nSPELA VAR SOM HELST\n• Bakgrundsljud låter musiken fortsätta när du lämnar appen\n• Fungerar helt offline — ingen uppkoppling behövs efter nedladdning\n• Inga annonser, ingen spårning, inga konton. Dina filer förblir dina.",
+  "keywords": "spelare,musik,video,flac,låttexter,offline,spellista,ljud,media,mp3,mp4,ogg",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Din handled,", "din spelare"]},
+    {"kicker": "MAC → WATCH", "title": ["Överför", "på sekunder"]},
+    {"kicker": "ALLA FORMAT", "title": ["Musik & video", "på språng"]},
+    {"kicker": "LRC-TEXTER", "title": ["Låttexter på", "handleden"]},
+    {"kicker": "SPELLISTOR", "title": ["Kö, upprepning", "och slump"]},
+    {"kicker": "OFFLINE", "title": ["Spela", "var som helst"]}
+  ]
+}

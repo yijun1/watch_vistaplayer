@@ -20,9 +20,9 @@ enum WatchPlaylistSortOrder: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .name: return "名称"
-        case .date: return "日期"
-        case .size: return "大小"
+        case .name: return L("名称")
+        case .date: return L("日期")
+        case .size: return L("大小")
         }
     }
 }
@@ -56,9 +56,9 @@ final class WatchPlaylistStore: ObservableObject {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .all:   return "全部"
-            case .audio: return "音频"
-            case .video: return "视频"
+            case .all:   return L("全部")
+            case .audio: return L("音频")
+            case .video: return L("视频")
             }
         }
         var symbol: String {
@@ -225,11 +225,16 @@ final class WatchPlaylistStore: ObservableObject {
             nextIdx = cur
         }
 
+        // loop.off 越过尾部：nextIdx=nil → 保持 currentIndex 在原位（停在最后一首），
+        // 返回 nil 让调用方停止。不要写成 currentIndex = nil —— 那会把队列索引清空，
+        // 下一次 advance 会从 (.none) 分支绕回第 0 首，违背 loop.off 「播完即停」语义。
+        guard let nextIdx else {
+            print("📚 [Playlist] advanceToNext(\(reason)): loop=off → stop at end")
+            return nil
+        }
         currentIndex = nextIdx
         if let f = current {
-            print("📚 [Playlist] advanceToNext(\(reason)): idx=\(nextIdx ?? -1), \(f.fileName)")
-        } else {
-            print("📚 [Playlist] advanceToNext(\(reason)): loop=off → stop at end")
+            print("📚 [Playlist] advanceToNext(\(reason)): idx=\(nextIdx), \(f.fileName)")
         }
         return current
     }

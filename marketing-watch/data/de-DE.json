@@ -1,0 +1,18 @@
+{
+  "locale": "de-DE",
+  "language": "German",
+  "name": "VistaPlayer - Lokal & privat",
+  "subtitle": "Musik & Video am Handgelenk",
+  "promotional_text": "VistaPlayer ist ein eigenständiger Musik- und Videoplayer für die Apple Watch. Übertragen Sie Dateien per WLAN vom Mac – und hören Sie überall offline, ganz ohne iPhone.",
+  "description": "VistaPlayer – ein eigenständiger Musik- und Videoplayer für die Apple Watch.\n\nÜbertragen Sie Ihre Lieblingssongs und -videos per WLAN vom Mac und lassen Sie Ihr iPhone zu Hause: Beim Laufen, im Fitnessstudio oder unterwegs spielen Ihre Medien direkt am Handgelenk – komplett offline.\n\nFÜR DIE APPLE WATCH GEMACHT\n• Eine echte, eigenständige watchOS-App – kein iPhone nötig\n• Klares, minimalistisches Dark-Design, abgestimmt aufs Handgelenk\n• Suchen mit der Digital Crown, schneller ±15s-Sprung und Video im Vollbild per Fingertipp\n\nEINFACHE ÜBERTRAGUNG VOM MAC\n• Kostenloser Begleitserver für macOS – keine Konten, keine Cloud\n• Durchsuchen Sie die Medienordner Ihres Mac direkt von der Uhr\n• Laden Sie über lokales WLAN herunter und behalten Sie Dateien auf der Uhr\n\nALL IHR AUDIO & VIDEO\n• MP3, M4A, AAC, WAV, MP4, MOV und M4V laufen nativ\n• FLAC, OGG und Opus über eine eigene Audio-Engine\n• Anpassbare Wiedergabegeschwindigkeit für Ihre Lieblingstitel\n\nSONGTEXTE AM HANDGELENK\n• Automatisches Laden von .lrc-Texten\n• Vollbild-Songtexte mit hervorgehobener aktueller Zeile\n• Tippen Sie auf das Albumcover und tauchen Sie in den Text ein\n\nPLAYLISTS & WARTESCHLANGE\n• Springen Sie direkt aus dem Player zum nächsten oder vorherigen Titel\n• Ganze Liste in der Schleife, Zufallswiedergabe oder ein Titel im Repeat\n• Automatische Wiedergabe des nächsten Titels – auch im Hintergrund\n\nÜBERALL WEITERHÖREN\n• Hintergrund-Audio lässt die Musik weiterlaufen, nachdem Sie die App verlassen\n• Funktioniert komplett offline – nach dem Download keine Verbindung nötig\n• Keine Werbung, kein Tracking, keine Konten. Ihre Dateien bleiben Ihre.",
+  "keywords": "watch player,musik,video,flac,songtexte,offline,playlist,audio,medien,mp3,mp4,ogg",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Am Handgelenk:", "Ihr Player"]},
+    {"kicker": "MAC → WATCH", "title": ["Übertragen", "in Sekunden"]},
+    {"kicker": "ALLE FORMATE", "title": ["Musik & Video", "unterwegs"]},
+    {"kicker": "LRC-TEXTE", "title": ["Songtexte am", "Handgelenk"]},
+    {"kicker": "PLAYLISTS", "title": ["Warteschlange,", "Loop & Shuffle"]},
+    {"kicker": "OFFLINE", "title": ["Wiedergabe", "überall"]}
+  ]
+}

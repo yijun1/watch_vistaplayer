@@ -1,0 +1,18 @@
+{
+  "locale": "zh-Hans",
+  "language": "Chinese (Simplified)",
+  "name": "VistaPlayer - 本地安全纯净的播放器",
+  "subtitle": "腕上影音播放器",
+  "promotional_text": "为 Apple Watch 而生的独立影音播放器：Mac 一键传输，手表离线畅听畅看；歌词、歌单、倍速、后台播放一应俱全，出门不带手机也行。",
+  "description": "VistaPlayer —— 为 Apple Watch 而生的独立音乐与视频播放器。\n\n通过 Wi-Fi 把 Mac 里的歌曲和视频传到手表，然后放下 iPhone：跑步、健身、通勤，影音就在你的手腕上——完全离线播放。\n\n专为 APPLE WATCH 打造\n• 真正的独立 watchOS 应用，无需 iPhone 伴侣\n• 为手腕调校的极简深色设计\n• 数码表冠精准调节进度，±15 秒快进退，视频轻点全屏\n\n从 MAC 轻松传输\n• 免费 macOS 配套服务——无需账号，无需云端\n• 在手表上直接浏览 Mac 的媒体文件夹\n• 局域网 Wi-Fi 下载，文件保存在手表本地\n\n音频视频全支持\n• MP3、M4A、AAC、WAV、MP4、MOV、M4V 原生播放\n• FLAC、OGG、Opus 由专用音频引擎支持\n• 喜欢的曲目可调节播放速度\n\n歌词，腕上呈现\n• 自动加载 .lrc 歌词文件\n• 全屏滚动歌词，当前行高亮居中\n• 轻点唱片画面，即刻进入歌词\n\n播放列表与队列\n• 播放器内直接切换上一首 / 下一首\n• 列表循环、随机播放、单曲循环\n• 播完自动连播下一首——后台也不例外\n\n随时随地，想听就听\n• 退出 App 后音频后台继续播放\n• 完全离线——下载完成后无需网络\n• 无广告、无跟踪、无账号。你的文件只属于你。",
+  "keywords": "手表,音乐,视频,播放器,歌词,离线,歌单,倍速,后台,mp3,flac,mp4",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["手腕上的", "影音播放器"]},
+    {"kicker": "MAC → 手表", "title": ["一键传输", "秒速下载"]},
+    {"kicker": "全格式", "title": ["音乐视频", "尽收腕上"]},
+    {"kicker": "LRC 歌词", "title": ["滚动歌词", "腕上呈现"]},
+    {"kicker": "播放列表", "title": ["自动连播", "随机循环"]},
+    {"kicker": "离线播放", "title": ["不带手机", "照样畅听"]}
+  ]
+}

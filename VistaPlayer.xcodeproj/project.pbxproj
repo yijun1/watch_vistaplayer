@@ -11,6 +11,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		A17E57C00000000000000007 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EF648E58303DFCA600B3C47E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EF648E63303DFCA600B3C47E;
+			remoteInfo = "VistaPlayer Watch App";
+		};
 		EF648E66303DFCA600B3C47E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = EF648E58303DFCA600B3C47E /* Project object */;
@@ -35,11 +42,17 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		A17E57C00000000000000001 /* VistaPlayer Watch AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "VistaPlayer Watch AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		EF648E5E303DFCA600B3C47E /* VistaPlayer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VistaPlayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EF648E64303DFCA600B3C47E /* VistaPlayer Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "VistaPlayer Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		A17E57C00000000000000002 /* VistaPlayer Watch AppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "VistaPlayer Watch AppTests";
+			sourceTree = "<group>";
+		};
 		EF648E68303DFCA600B3C47E /* VistaPlayer Watch App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "VistaPlayer Watch App";
@@ -48,6 +61,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		A17E57C00000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		EF648E61303DFCA600B3C47E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -62,6 +82,7 @@
 			isa = PBXGroup;
 			children = (
 				EF648E68303DFCA600B3C47E /* VistaPlayer Watch App */,
+				A17E57C00000000000000002 /* VistaPlayer Watch AppTests */,
 				EF648E5F303DFCA600B3C47E /* Products */,
 			);
 			sourceTree = "<group>";
@@ -70,6 +91,7 @@
 			isa = PBXGroup;
 			children = (
 				EF648E5E303DFCA600B3C47E /* VistaPlayer.app */,
+				A17E57C00000000000000001 /* VistaPlayer Watch AppTests.xctest */,
 				EF648E64303DFCA600B3C47E /* VistaPlayer Watch App.app */,
 			);
 			name = Products;
@@ -78,6 +100,29 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		A17E57C00000000000000006 /* VistaPlayer Watch AppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A17E57C0000000000000000B /* Build configuration list for PBXNativeTarget "VistaPlayer Watch AppTests" */;
+			buildPhases = (
+				A17E57C00000000000000003 /* Sources */,
+				A17E57C00000000000000004 /* Frameworks */,
+				A17E57C00000000000000005 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A17E57C00000000000000008 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A17E57C00000000000000002 /* VistaPlayer Watch AppTests */,
+			);
+			name = "VistaPlayer Watch AppTests";
+			packageProductDependencies = (
+			);
+			productName = "VistaPlayer Watch AppTests";
+			productReference = A17E57C00000000000000001 /* VistaPlayer Watch AppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		EF648E5D303DFCA600B3C47E /* VistaPlayer */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = EF648E75303DFCA600B3C47E /* Build configuration list for PBXNativeTarget "VistaPlayer" */;
@@ -129,6 +174,10 @@
 				LastSwiftUpdateCheck = 2660;
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
+					A17E57C00000000000000006 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = EF648E63303DFCA600B3C47E;
+					};
 					EF648E5D303DFCA600B3C47E = {
 						CreatedOnToolsVersion = 26.6;
 					};
@@ -143,6 +192,56 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
+				"zh-Hant",
+				"en-US",
+				"en-AU",
+				"en-CA",
+				"en-GB",
+				ar,
+				bn,
+				ca,
+				hr,
+				cs,
+				da,
+				nl,
+				fi,
+				fr,
+				"fr-CA",
+				de,
+				el,
+				gu,
+				he,
+				hi,
+				hu,
+				id,
+				it,
+				ja,
+				kn,
+				ko,
+				ms,
+				ml,
+				mr,
+				nb,
+				or,
+				pl,
+				"pt-BR",
+				"pt-PT",
+				pa,
+				ro,
+				ru,
+				sk,
+				sl,
+				"es-MX",
+				es,
+				sv,
+				ta,
+				te,
+				th,
+				tr,
+				uk,
+				ur,
+				vi,
 			);
 			mainGroup = EF648E57303DFCA600B3C47E;
 			minimizedProjectReferenceProxies = 1;
@@ -152,12 +251,20 @@
 			projectRoot = "";
 			targets = (
 				EF648E5D303DFCA600B3C47E /* VistaPlayer */,
+				A17E57C00000000000000006 /* VistaPlayer Watch AppTests */,
 				EF648E63303DFCA600B3C47E /* VistaPlayer Watch App */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		A17E57C00000000000000005 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		EF648E5C303DFCA600B3C47E /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -175,6 +282,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		A17E57C00000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		EF648E60303DFCA600B3C47E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -185,6 +299,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		A17E57C00000000000000008 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EF648E63303DFCA600B3C47E /* VistaPlayer Watch App */;
+			targetProxy = A17E57C00000000000000007 /* PBXContainerItemProxy */;
+		};
 		EF648E67303DFCA600B3C47E /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = EF648E63303DFCA600B3C47E /* VistaPlayer Watch App */;
@@ -193,6 +312,46 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		A17E57C00000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ADPX64MP6G;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nuanyue.watchOS.VistaPlayer.watchkitapp.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VistaPlayer Watch App.app/VistaPlayer Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		A17E57C0000000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ADPX64MP6G;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nuanyue.watchOS.VistaPlayer.watchkitapp.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VistaPlayer Watch App.app/VistaPlayer Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
 		EF648E6F303DFCA600B3C47E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -391,6 +550,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.nuanyue.watchOS.VistaPlayer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
@@ -408,6 +568,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.nuanyue.watchOS.VistaPlayer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
@@ -418,6 +579,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		A17E57C0000000000000000B /* Build configuration list for PBXNativeTarget "VistaPlayer Watch AppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A17E57C00000000000000009 /* Debug */,
+				A17E57C0000000000000000A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		EF648E5B303DFCA600B3C47E /* Build configuration list for PBXProject "VistaPlayer" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

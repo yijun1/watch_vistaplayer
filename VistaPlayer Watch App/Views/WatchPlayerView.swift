@@ -56,6 +56,15 @@ struct WatchPlayerView: View {
     @State private var showVolumeSheet = false
     @State private var showRateSheet = false
     @State private var showQueueSheet = false
+    // 倍速循环切换的瞬时 toast（约 0.8s 自动消失）
+    @State private var transientToast: String? = nil
+    @State private var toastGeneration: Int = 0
+    // 视频全屏模式（仅 !isAudioOnly 时可用）
+    @State private var isFullscreen = false
+    @State private var fullscreenControlsVisible = true
+    @State private var fullscreenHideTask: Task<Void, Never>?
+    // 音频全屏歌词层（仅 isAudioOnly 且已加载到歌词时可达）
+    @State private var showLyrics = false
 
     init(file: WatchMediaFile) {
         self.file = file
@@ -86,15 +95,46 @@ struct WatchPlayerView: View {
 
             // 状态：loading / error
             if player.state == .loading || player.isBuffering {
-                CenterToastView(icon: "progress.indicator", text: "加载中…")
+                CenterToastView(icon: "progress.indicator", text: L("加载中…"))
             } else if player.state == .error {
                 CenterToastView(
                     icon: "exclamationmark.triangle",
-                    text: player.error ?? "播放失败",
+                    text: player.error ?? L("播放失败"),
                     isError: true
                 )
             }
+
+            // 瞬时 toast（倍速循环切换 / FLAC 倍速锁提示），不拦截触控
+            if let toast = transientToast {
+                Text(toast)
+                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 9)
+                    .background(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .fill(.black.opacity(0.65))
+                    )
+                    .allowsHitTesting(false)
+            }
+
+            // 视频全屏层（仅视频时可达）
+            if isFullscreen, !player.isAudioOnly, let p = player.avPlayer {
+                fullscreenVideoLayer(p)
+                    .transition(.opacity)
+                    .zIndex(1)
+            }
+
+            // 音频全屏歌词层（最顶层，仅音频且有歌词时可达）
+            if showLyrics, player.isAudioOnly, !player.lyrics.isEmpty {
+                WatchLyricsView(onClose: { showLyrics = false })
+                    .transition(.opacity)
+                    .zIndex(2)
+            }
         }
+        .animation(.easeInOut(duration: 0.2), value: isFullscreen)
+        .animation(.easeInOut(duration: 0.2), value: showLyrics)
+        .animation(.easeInOut(duration: 0.15), value: transientToast)
         .background(Color.black)
         .onAppear {
             print("🎬 [PlayerView] onAppear ENTER")
@@ -130,6 +170,10 @@ struct WatchPlayerView: View {
             }
             wasPlaying = (newState == .playing)
         }
+        // 切歌（含后台连播 sheet 重建）后退出歌词层
+        .onChange(of: player.currentFile?.id) { _, _ in
+            showLyrics = false
+        }
         .digitalCrownRotation($crownAccumulator, from: -100, through: 100, by: 1)
         .onChange(of: crownAccumulator) { _, newValue in
             handleCrownDelta(newValue)
@@ -139,16 +183,16 @@ struct WatchPlayerView: View {
             WatchVolumeView()
                 .environmentObject(player)
         }
-        .confirmationDialog("倍速", isPresented: $showRateSheet, titleVisibility: .visible) {
+        .confirmationDialog(L("倍速"), isPresented: $showRateSheet, titleVisibility: .visible) {
             ForEach([0.5, 0.75, 1.0, 1.25, 1.5, 2.0], id: \.self) { r in
                 Button(String(format: "%.2gx", r)) {
                     print("⚡️ [Rate] 用户选择倍速: \(r)")
-                    player.setRate(r)
+                    applyRate(r)
                 }
             }
-            Button("取消", role: .cancel) {}
+            Button(L("取消"), role: .cancel) {}
         } message: {
-            Text("当前：\(String(format: "%.2gx", player.playbackRate))")
+            Text(String(format: L("当前：%@"), String(format: "%.2gx", player.playbackRate)))
         }
         // —— 播放队列面板：sheet 弹出真实队列列表（含快进退 ±15s / 随机 / 循环）——
         .sheet(isPresented: $showQueueSheet) {
@@ -234,14 +278,48 @@ struct WatchPlayerView: View {
             }
             .frame(width: 32, height: 18)
             .contentShape(Rectangle())
-            .onTapGesture {
-                print("⚡️ [Rate] 用户点击倍速胶囊，showRateSheet=true（之前值=\(showRateSheet)）")
-                // 二次防护：若 sheet 已经 true（关闭动画中）先 false → true 保证重建
-                if showRateSheet { showRateSheet = false }
+            // 单击 = 循环切档（1.0→1.25→1.5→2.0→0.5→0.75→1.0）；
+            // 长按 = 弹完整档位列表（confirmationDialog）
+            .onTapGesture { cycleRate() }
+            .onLongPressGesture(minimumDuration: 0.5) {
+                guard !player.isRateLocked else { cycleRate(); return } // 锁定时走同一提示
                 showRateSheet = true
             }
         }
         .buttonStyle(.plain)
+    }
+
+    // MARK: - 倍速（单击循环 / 长按列表 / FLAC 锁提示 / 持久化为默认倍速）
+
+    /// 单击胶囊循环到下一档；FLAC fallback 路由倍速固定 1.0x，只提示不切换
+    private func cycleRate() {
+        if player.isRateLocked {
+            showTransientToast(L("该格式倍速固定 1.0x"))
+            WKInterfaceDevice.current().play(.failure)
+            return
+        }
+        let steps: [Double] = [1.0, 1.25, 1.5, 2.0, 0.5, 0.75]
+        let idx = steps.firstIndex { abs($0 - player.playbackRate) < 0.01 } ?? (steps.count - 1)
+        let next = steps[(idx + 1) % steps.count]
+        applyRate(next)
+    }
+
+    /// 应用倍速：生效 + 记忆为「默认倍速」（与设置页联动）+ 触觉 + toast
+    private func applyRate(_ r: Double) {
+        player.setRate(r)
+        settings.defaultPlaybackRate = r
+        WKInterfaceDevice.current().play(.click)
+        showTransientToast(String(format: "%.2gx", r))
+    }
+
+    /// 中央瞬时 toast（约 0.8s），连续触发时刷新计时
+    private func showTransientToast(_ text: String) {
+        transientToast = text
+        toastGeneration += 1
+        let gen = toastGeneration
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+            if toastGeneration == gen { transientToast = nil }
+        }
     }
 
     // MARK: - 舞台（唱片 / VideoPlayer）
@@ -258,12 +336,34 @@ struct WatchPlayerView: View {
                         VideoPlayer(player: player)
                             .disabled(true)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        // 全屏入口：舞台右下角按钮 + 单击舞台视频区（仅视频时）
+                        VStack {
+                            Spacer()
+                            HStack {
+                                Spacer()
+                                fullscreenButton
+                                    .padding(.trailing, 2)
+                                    .padding(.bottom, 2)
+                            }
+                        }
                     } else {
                         Color.black
                     }
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .contentShape(Rectangle())
+            .onTapGesture {
+                if player.isAudioOnly {
+                    // 音频：单击唱片进全屏歌词（无歌词时保持现状不响应）
+                    if !player.lyrics.isEmpty {
+                        showLyrics = true
+                        WKInterfaceDevice.current().play(.click)
+                    }
+                } else if player.avPlayer != nil {
+                    enterFullscreen()
+                }
+            }
             // —— watchOS AVPlayer 输出通道必须挂 VideoPlayer，纯音频后台保一个 0x0
             .background(
                 Group {
@@ -279,6 +379,129 @@ struct WatchPlayerView: View {
         }
         // 手表屏幕：舞台至少 90，最多 98（留足 3/5 空间给米白控制卡）
         .frame(minHeight: 90, maxHeight: 98)
+    }
+
+    /// 全屏入口按钮（仅视频时显示在舞台右下角）
+    @ViewBuilder
+    private var fullscreenButton: some View {
+        Button(action: { /* no-op */ }) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(Color.black.opacity(0.45))
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .stroke(Color.white.opacity(0.22), lineWidth: 0.6)
+                Image(systemName: "arrow.up.left.and.arrow.down.right")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 26, height: 22)
+            .contentShape(Rectangle())
+            .onTapGesture { enterFullscreen() }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(L("全屏"))
+    }
+
+    // MARK: - 视频全屏
+
+    /// 进入全屏：显示控制层并启动 3s 自动隐藏
+    private func enterFullscreen() {
+        isFullscreen = true
+        fullscreenControlsVisible = true
+        scheduleFullscreenControlsAutohide()
+        WKInterfaceDevice.current().play(.click)
+    }
+
+    private func exitFullscreen() {
+        fullscreenHideTask?.cancel()
+        isFullscreen = false
+        WKInterfaceDevice.current().play(.click)
+    }
+
+    /// 单击全屏画面：切换控制层显隐（重新显示时重置 3s 自动隐藏计时）
+    private func toggleFullscreenControls() {
+        fullscreenControlsVisible.toggle()
+        if fullscreenControlsVisible { scheduleFullscreenControlsAutohide() }
+    }
+
+    private func scheduleFullscreenControlsAutohide() {
+        fullscreenHideTask?.cancel()
+        fullscreenHideTask = Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            if !Task.isCancelled {
+                withAnimation(.easeOut(duration: 0.25)) { fullscreenControlsVisible = false }
+            }
+        }
+    }
+
+    /// 全屏层：同一份 AVPlayer 流满屏显示（进出全屏不重新 open，播放不中断）。
+    /// 控制层：左上关闭 / 中央播放暂停 / 底部进度条（复用 progressBarAndTimes）。
+    @ViewBuilder
+    private func fullscreenVideoLayer(_ p: AVPlayer) -> some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+            VideoPlayer(player: p)
+                .disabled(true)
+                .ignoresSafeArea()
+
+            if fullscreenControlsVisible {
+                VStack(spacing: 0) {
+                    // 左上：退出全屏
+                    HStack {
+                        Button(action: { /* no-op */ }) {
+                            ZStack {
+                                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                    .fill(Color.black.opacity(0.45))
+                                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                    .stroke(Color.white.opacity(0.22), lineWidth: 0.6)
+                                Image(systemName: "xmark")
+                                    .font(.system(size: 11, weight: .bold))
+                                    .foregroundStyle(.white)
+                            }
+                            .frame(width: 30, height: 28)
+                            .contentShape(Rectangle())
+                            .onTapGesture { exitFullscreen() }
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(L("退出全屏"))
+                        Spacer()
+                    }
+                    .padding(.top, 4)
+                    .padding(.horizontal, 8)
+
+                    Spacer()
+
+                    // 中央：播放 / 暂停
+                    Button(action: { /* no-op */ }) {
+                        ZStack {
+                            Circle()
+                                .fill(Color.white.opacity(0.9))
+                            Image(systemName: player.state == .playing ? "pause.fill" : "play.fill")
+                                .font(.system(size: 18, weight: .heavy))
+                                .foregroundStyle(.black)
+                                .offset(x: player.state == .playing ? 0 : 1.2)
+                        }
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                        .onTapGesture {
+                            player.togglePause()
+                            scheduleFullscreenControlsAutohide()
+                        }
+                    }
+                    .buttonStyle(.plain)
+
+                    Spacer()
+
+                    // 底部：进度条（复用主界面的拖动 seek 实现）
+                    progressBarAndTimes
+                        .padding(.horizontal, 10)
+                        .padding(.bottom, 10)
+                }
+                .transition(.opacity)
+            }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture { toggleFullscreenControls() }
     }
 
     @ViewBuilder
@@ -515,9 +738,9 @@ struct WatchPlayerView: View {
 
     private var playModeTitle: String {
         switch playMode {
-        case .listAll: return "列表循环"
-        case .shuffle: return "随机播放"
-        case .one:     return "单曲循环"
+        case .listAll: return L("列表循环")
+        case .shuffle: return L("随机播放")
+        case .one:     return L("单曲循环")
         }
     }
 
@@ -670,6 +893,11 @@ struct WatchPlayerView: View {
         if steps > 0 {
             player.seek(by: direction * TimeInterval(steps))
             crownAccumulator = 0
+            // 全屏中转动表冠 seek 时亮出控制层（进度反馈）
+            if isFullscreen {
+                fullscreenControlsVisible = true
+                scheduleFullscreenControlsAutohide()
+            }
         }
     }
 

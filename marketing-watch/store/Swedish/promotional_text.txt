@@ -1,0 +1,1 @@
+VistaPlayer är en fristående musik- och videospelare för Apple Watch. Överför filer från din Mac via Wi-Fi och spela var som helst — utan iPhone, helt offline.

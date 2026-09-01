@@ -40,11 +40,11 @@ struct WatchQueueView: View {
 
     private var header: some View {
         HStack(spacing: 6) {
-            Label("播放队列", systemImage: "list.bullet.rectangle")
+            Label(L("播放队列"), systemImage: "list.bullet.rectangle")
                 .font(.system(size: 14, weight: .bold, design: .rounded))
                 .foregroundStyle(WatchTheme.textPrimary)
             Spacer()
-            Text("\(playlist.orderedFiles.count) 首 · \(playlist.filter.title)")
+            Text(String(format: L("%lld 首 · %@"), playlist.orderedFiles.count, playlist.filter.title))
                 .font(.system(size: 10, weight: .medium, design: .rounded))
                 .foregroundStyle(WatchTheme.textSecondary)
         }
@@ -160,7 +160,7 @@ struct WatchQueueView: View {
             Image(systemName: "list.bullet.rectangle")
                 .font(.system(size: 26, weight: .bold))
                 .foregroundStyle(WatchTheme.accent)
-            Text("队列为空")
+            Text(L("队列为空"))
                 .font(.system(size: 12, weight: .bold, design: .rounded))
                 .foregroundStyle(WatchTheme.textPrimary)
         }

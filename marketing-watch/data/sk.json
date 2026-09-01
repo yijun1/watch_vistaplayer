@@ -1,0 +1,18 @@
+{
+  "locale": "sk",
+  "language": "Slovak",
+  "name": "VistaPlayer - Lokálny a čistý",
+  "subtitle": "Hudba a video na zápästí",
+  "promotional_text": "VistaPlayer je samostatný hudobný a video prehrávač pre Apple Watch. Preneste súbory z Macu cez Wi-Fi a prehrávajte kdekoľvek — bez iPhonu, úplne offline.",
+  "description": "VistaPlayer — samostatný prehrávač hudby a videa vytvorený pre Apple Watch.\n\nPreneste si obľúbené skladby a videá z Macu cez Wi-Fi a nechajte iPhone doma: na behu, v posilňovni či na cestách hrá vaše médium priamo zo zápästia — úplne offline.\n\nVYTVORENÉ PRE APPLE WATCH\n• Skutočne samostatná aplikácia pre watchOS — bez iPhonu\n• Čistý minimalistický tmavý dizajn šitý na mieru zápästiu\n• Posúvanie korunkou Digital Crown, rýchle preskočenie ±15 s a video na celú obrazovku klepnutím\n\nJEDNODUCHÝ PRENOS Z MACU\n• Bezplatný doplnkový server pre macOS — bez účtov, bez cloudu\n• Prehliadajte médiá na Macu priamo z hodiniek\n• Sťahujte cez lokálnu Wi-Fi a majte súbory vo hodinkách\n\nVŠETKY VAŠE AUDIO A VIDEO SÚBORY\n• MP3, M4A, AAC, WAV, MP4, MOV a M4V sa prehrávajú natívne\n• FLAC, OGG a Opus vďaka špeciálnemu zvukovému enginu\n• Nastaviteľná rýchlosť prehrávania obľúbených skladieb\n\nTEXTY PIESNÍ NA ZÁPÄSTÍ\n• Automatické načítanie textov .lrc\n• Rolujúce texty na celú obrazovku so zvýrazneným aktuálnym riadkom\n• Klepnite na obal albumu a ponorte sa do textov\n\nPLAYLISTY A FRONTA\n• Prejdite na ďalšiu alebo predchádzajúcu skladbu priamo z prehrávača\n• Opakujte celý zoznam, náhodné prehrávanie alebo jednu skladbu\n• Automatické prehratie ďalšej skladby — aj na pozadí\n\nHRÁTE KDEKOĽVEK\n• Zvuk na pozadí hrá aj po odchode z aplikácie\n• Funguje úplne offline — po stiahnutí nie je potrebné pripojenie\n• Žiadne reklamy, žiadne sledovanie, žiadne účty. Vaše súbory ostanú vaše.",
+  "keywords": "prehrávač,hudba,video,flac,texty,offline,playlist,zvuk,médiá,mp3,mp4,ogg",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Tvoje zápästie", "tvoj prehrávač"]},
+    {"kicker": "MAC → WATCH", "title": ["Prenos", "za sekundy"]},
+    {"kicker": "VŠETKY FORMÁTY", "title": ["Hudba a video", "kdekoľvek"]},
+    {"kicker": "TEXTY LRC", "title": ["Texty piesní", "na zápästí"]},
+    {"kicker": "PLAYLISTY", "title": ["Fronta, slučka", "a náhodne"]},
+    {"kicker": "OFFLINE", "title": ["Prehrávaj", "kdekoľvek"]}
+  ]
+}

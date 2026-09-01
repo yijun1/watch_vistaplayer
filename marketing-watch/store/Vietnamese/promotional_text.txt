@@ -1,0 +1,1 @@
+VistaPlayer là trình phát nhạc & video độc lập cho Apple Watch. Chuyển file từ Mac qua Wi-Fi rồi phát mọi nơi — không cần iPhone, hoàn toàn ngoại tuyến.

@@ -57,7 +57,7 @@ struct WatchHomeView: View {
                     .padding(.top, 10)
                     .plainListRow()
 
-                sectionHeader("最近播放")
+                sectionHeader(L("最近播放"))
                     .padding(.top, 14)
                     .plainListRow()
 
@@ -77,7 +77,7 @@ struct WatchHomeView: View {
             Alert(
                 title: Text(f.fileName),
                 message: Text(alertDetail(for: f)),
-                dismissButton: .default(Text("知道了"))
+                dismissButton: .default(Text(L("知道了")))
             )
         }
     }
@@ -127,11 +127,11 @@ struct WatchHomeView: View {
         let dur = live ? player.duration : item.duration
         let progress: Double = dur > 0 ? min(max(pos / dur, 0), 1) : 0
         let caption: String = {
-            guard live else { return "继续播放" }
+            guard live else { return L("继续播放") }
             switch player.state {
-            case .playing: return "正在播放"
-            case .paused:  return "已暂停"
-            default:       return "加载中…"
+            case .playing: return L("正在播放")
+            case .paused:  return L("已暂停")
+            default:       return L("加载中…")
             }
         }()
 
@@ -256,7 +256,7 @@ struct WatchHomeView: View {
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
             Button(role: .destructive) {
                 appModel.delete(file)
-            } label: { Label("删除", systemImage: "trash") }
+            } label: { Label(L("删除"), systemImage: "trash") }
         }
     }
 
@@ -289,10 +289,10 @@ struct WatchHomeView: View {
             Image(systemName: "play.rectangle.on.rectangle")
                 .font(.system(size: 30, weight: .light))
                 .foregroundStyle(WatchTheme.textTertiary)
-            Text("暂无播放记录")
+            Text(L("暂无播放记录"))
                 .font(.system(size: 13, weight: .bold, design: .rounded))
                 .foregroundStyle(WatchTheme.textSecondary)
-            Text("从「媒体库」打开一个文件，\n这里会显示你的断点与进度")
+            Text(L("从「媒体库」打开一个文件，\n这里会显示你的断点与进度"))
                 .font(.system(size: 10, weight: .medium))
                 .foregroundStyle(WatchTheme.textTertiary)
                 .multilineTextAlignment(.center)
@@ -307,13 +307,13 @@ struct WatchHomeView: View {
         let report = appModel.integrity(of: file)
         let entry = appModel.history.entry(for: file)
         var parts: [String] = []
-        parts.append("大小：\(file.formattedSize)")
-        parts.append("类型：\(file.mediaType.rawValue.uppercased())")
+        parts.append(String(format: L("大小：%@"), file.formattedSize))
+        parts.append(String(format: L("类型：%@"), file.mediaType.rawValue.uppercased()))
         if let e = entry {
-            parts.append("上次播放：\(formatHMS(e.position)) / \(formatHMS(e.duration))")
+            parts.append(String(format: L("上次播放：%@ / %@"), formatHMS(e.position), formatHMS(e.duration)))
         }
         if let r = report {
-            parts.append("完整性：\(r.shortLabel)\(r.reason.map { "（\($0)）" } ?? "")")
+            parts.append(String(format: L("完整性：%@%@"), r.shortLabel, r.reason.map { String(format: L("（%@）"), $0) } ?? ""))
         }
         return parts.joined(separator: "\n")
     }

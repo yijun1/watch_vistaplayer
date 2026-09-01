@@ -1,0 +1,33 @@
+VistaPlayer: un reproductor de música i vídeo independent fet per a l'Apple Watch.
+
+Passa les teves cançons i vídeos preferits del Mac a l'rellotge per Wi-Fi i deixa l'iPhone a casa: per córrer, al gimnàs o de camí, el teu contingut sona directament des del canell, totalment fora de línia.
+
+FET PER A L'APPLE WATCH
+• Una app de watchOS realment independent: no cal cap company a l'iPhone
+• Disseny fosc, net i minimalista pensat per al canell
+• Cerca amb la Digital Crown, salts ràpids de ±15 s i vídeo a pantalla completa amb un toc
+
+TRANSFERÈNCIES FÀCILS DES DEL MAC
+• Servidor complementari gratuït per a macOS: sense comptes ni núvol
+• Navega per les carpetes multimèdia del Mac des del rellotge
+• Descarrega per Wi-Fi local i desa els fitxers al rellotge
+
+TOT EL TEU ÀUDIO I VÍDEO
+• MP3, M4A, AAC, WAV, MP4, MOV i M4V es reprodueixen de manera nativa
+• FLAC, OGG i Opus compatibles gràcies a un motor d'àudio dedicat
+• Velocitat de reproducció ajustable per a les teves cançons
+
+LES LLETRES, AL TEU CANELL
+• Càrrega automàtica de lletres .lrc
+• Lletres a pantalla completa amb desplaçament i la línia actual destacada
+• Toca la caràtula de l'àlbum per submergir-te en la lletra
+
+LLISTES I CUA
+• Passa a la pista següent o anterior directament des del reproductor
+• Repeteix tota la llista, reproducció aleatòria o una sola cançó
+• Reproducció automàtica de la pista següent, fins i tot en segon pla
+
+CONTINUA ESCOLTANT ON SIGUIS
+• L'àudio en segon pla continua sonant quan surts de l'app
+• Funciona totalment fora de línia: no cal connexió després de la descàrrega
+• Sense anuncis, sense seguiment, sense comptes. Els teus fitxers són teus.

@@ -1,0 +1,18 @@
+{
+  "locale": "no",
+  "language": "Norwegian",
+  "name": "VistaPlayer - Lokal og privat",
+  "subtitle": "Musikk og video på håndleddet",
+  "promotional_text": "VistaPlayer er en selvstendig musikk- og videospiller for Apple Watch. Overfør filer fra Mac over Wi-Fi, og spill av hvor som helst – helt uten iPhone, helt offline.",
+  "description": "VistaPlayer — en selvstendig musikk- og videospiller laget for Apple Watch.\n\nOverfør favorittsangene og -videoene dine fra Mac over Wi-Fi, og legg igjen iPhone: på løpetur, på trening eller på farten spilles mediene dine rett fra håndleddet — helt offline.\n\nLAGET FOR APPLE WATCH\n• En ekte selvstendig watchOS-app — ingen iPhone-tilbehør nødvendig\n• Ren, minimalistisk mørk design tilpasset håndleddet\n• Digital Crown-navigering, raskt ±15 s hopp og video i fullskjerm med ett trykk\n\nENKEL OVERFØRING FRA MAC\n• Gratis tilhørende server for macOS — ingen kontoer, ingen sky\n• Bla gjennom Macens mediemapper rett fra klokken\n• Last ned over lokalt Wi-Fi og behold filene på klokken\n\nALL LYD OG VIDEO\n• MP3, M4A, AAC, WAV, MP4, MOV og M4V spilles direkte av\n• FLAC, OGG og Opus støttes via en dedikert lydmotor\n• Justerbar avspillingshastighet for favorittsporene dine\n\nTEKSTER PÅ HÅNDLEDDET\n• Automatisk innlasting av .lrc-tekster\n• Fullskjerm med rullende tekster der gjeldende linje er uthevet\n• Trykk på albumcoveret for å dykke ned i teksten\n\nSPILLELISTER OG KØ\n• Hopp til neste eller forrige spor rett fra spilleren\n• Repeter hele listen, tilfeldig rekkefølge eller gjenta én sang\n• Spill neste spor automatisk — også i bakgrunnen\n\nSPILL HVOR SOM HELST\n• Bakgrunnslyd holder musikken i gang etter at du forlater appen\n• Fungerer helt offline — ingen tilkobling nødvendig etter nedlasting\n• Ingen reklame, ingen sporing, ingen kontoer. Filene dine forblir dine.",
+  "keywords": "klokke,musikk,video,flac,sangtekster,offline,spilleliste,lyd,media,mp3,mp4,ogg",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Ditt håndledd,", "din spiller"]},
+    {"kicker": "MAC → WATCH", "title": ["Overfør", "på sekunder"]},
+    {"kicker": "ALLE FORMATER", "title": ["Musikk & video", "overalt"]},
+    {"kicker": "LRC-TEKSTER", "title": ["Sangtekster på", "håndleddet"]},
+    {"kicker": "SPILLELISTER", "title": ["Kø, gjenta", "& tilfeldig"]},
+    {"kicker": "OFFLINE", "title": ["Spill", "hvor som helst"]}
+  ]
+}

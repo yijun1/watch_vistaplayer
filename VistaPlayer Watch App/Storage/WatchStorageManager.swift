@@ -165,6 +165,9 @@ final class WatchStorageManager {
                 let values = try? url.resourceValues(forKeys: [.isDirectoryKey])
                 if values?.isDirectory ?? false { continue } // 分类目录本身不是文件
                 guard let mediaFile = WatchMediaFile.fromFile(fileURL: url) else { continue }
+                // 过滤 .unknown 附属文件（如随音频下载的 .lrc 歌词）：
+                // 它们不可播放，混进媒体库/播放列表会导致点击播放失败、连播时触发秒切熔断
+                if mediaFile.mediaType == .unknown { continue }
                 files.append(mediaFile)
             }
         }

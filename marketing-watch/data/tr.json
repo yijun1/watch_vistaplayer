@@ -1,0 +1,18 @@
+{
+  "locale": "tr",
+  "language": "Turkish",
+  "name": "VistaPlayer - Yerel ve Güvenli",
+  "subtitle": "Müzik ve Video Bileğinizde",
+  "promotional_text": "VistaPlayer, Apple Watch için bağımsız bir müzik ve video oynatıcısıdır. Dosyaları Wi-Fi ile Mac'inizden aktarın, her yerde çalın — iPhone gerekmez, tamamen çevrimdışı.",
+  "description": "VistaPlayer — Apple Watch için tasarlanmış bağımsız bir müzik ve video oynatıcısı.\n\nEn sevdiğiniz şarkıları ve videoları Wi-Fi üzerinden Mac'inizden aktarın, sonra iPhone'unuzu geride bırakın: koşuda, spor salonunda veya yolda, medyanız bileğinizden çalar — tamamen çevrimdışı.\n\nAPPLE WATCH İÇİN TASARLANDI\n• Gerçek bir bağımsız watchOS uygulaması — iPhone gerekmez\n• Bilek için ayarlanmış sade, koyu tasarım\n• Digital Crown ile kaydırma, hızlı ±15 sn atlama ve dokunarak tam ekran video\n\nMAC'İNİZDEN KOLAY AKTARIM\n• macOS için ücretsiz eşlik sunucusu — hesap yok, bulut yok\n• Mac'inizin medya klasörlerine doğrudan saatinizden göz atın\n• Yerel Wi-Fi üzerinden indirin, dosyalar saatinizde kalsın\n\nTÜM SES VE VİDEOLARINIZ\n• MP3, M4A, AAC, WAV, MP4, MOV ve M4V yerel olarak oynatılır\n• FLAC, OGG ve Opus özel bir ses motoruyla desteklenir\n• Sevdiğiniz parçalar için ayarlanabilir oynatma hızı\n\nŞARKI SÖZLERİ BİLEĞİNİZDE\n• Otomatik .lrc şarkı sözü yükleme\n• Geçerli satır vurgulu, tam ekran kayan şarkı sözleri\n• Şarkı sözlerine dalmak için albüm kapağına dokunun\n\nLİSTELER VE SIRA\n• Oynatıcıdan doğrudan sonraki veya önceki parçaya geçin\n• Tüm listeyi döngüye alın, karıştırın veya tek şarkıyı tekrarlayın\n• Sonraki parçayı otomatik oynatın — arka planda bile\n\nHER YERDE ÇALMAYA DEVAM EDİN\n• Arka plan sesi, uygulamadan çıktıktan sonra müziği sürdürür\n• Tamamen çevrimdışı çalışır — indirdikten sonra bağlantı gerekmez\n• Reklam yok, izleme yok, hesap yok. Dosyalarınız sizindir.",
+  "keywords": "saat,oynatıcı,müzik,video,flac,şarkı sözü,çevrimdışı,liste,ses,mp3,mp4,ogg",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Bileğiniz,", "Oynatıcınız"]},
+    {"kicker": "MAC → WATCH", "title": ["Saniyelerde", "Aktarım"]},
+    {"kicker": "TÜM FORMATLAR", "title": ["Müzik & Video", "Yolda"]},
+    {"kicker": "LRC SÖZLER", "title": ["Bileğinizde", "Şarkı Sözleri"]},
+    {"kicker": "LİSTELER", "title": ["Sıra, Tekrar", "& Karıştır"]},
+    {"kicker": "ÇEVRİMDIŞI", "title": ["Her Yerde", "Oynatın"]}
+  ]
+}

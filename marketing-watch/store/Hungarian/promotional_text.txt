@@ -1,0 +1,1 @@
+A VistaPlayer önálló zene- és videólejátszó Apple Watchra. Vidd át a fájlokat a Macről Wi-fin, aztán játssz le bármit bárhol — iPhone nélkül, teljesen offline.

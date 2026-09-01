@@ -78,7 +78,7 @@ struct WatchMediaFile: Identifiable, Hashable, Codable {
             mediaType = .video
         case "mp3", "m4a", "aac", "wav":
             mediaType = .audio
-        case "flac", "ogg", "opus", "wma", "ape":
+        case "flac", "ogg", "oga", "opus", "wma", "ape":
             mediaType = .audio  // 可能需要转码，但先标记为 audio
         default:
             mediaType = .unknown

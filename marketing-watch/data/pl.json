@@ -1,0 +1,18 @@
+{
+  "locale": "pl",
+  "language": "Polish",
+  "name": "VistaPlayer - Lokalny i czysty",
+  "subtitle": "Muzyka i wideo na nadgarstku",
+  "promotional_text": "VistaPlayer to samodzielny odtwarzacz muzyki i wideo na Apple Watch. Prześlij pliki z Maca przez Wi-Fi i słuchaj wszędzie — bez iPhone'a, w pełni offline.",
+  "description": "VistaPlayer — samodzielny odtwarzacz muzyki i wideo stworzony dla Apple Watch.\n\nPrześlij ulubione utwory i filmy z Maca przez Wi-Fi i zostaw iPhone'a w domu: na bieganiu, na siłowni czy w drodze Twoje multimedia grają prosto z nadgarstka — całkowicie offline.\n\nSTWORZONY DLA APPLE WATCH\n• Prawdziwie samodzielna aplikacja watchOS — iPhone nie jest wymagany\n• Czysty, minimalistyczny ciemny design dopasowany do nadgarstka\n• Przewijanie Digital Crown, szybkie przeskoki ±15 s i wideo na pełny ekran jednym dotknięciem\n\nŁATWE PRZESYŁANIE Z MACA\n• Darmowy serwer towarzyszący dla macOS — bez kont, bez chmury\n• Przeglądaj foldery multimediów na Macu prosto z zegarka\n• Pobieraj przez lokalne Wi-Fi i przechowuj pliki na zegarku\n\nCAŁE TWOJE AUDIO I WIDEO\n• MP3, M4A, AAC, WAV, MP4, MOV i M4V odtwarzane natywnie\n• FLAC, OGG i Opus obsługiwane przez dedykowany silnik audio\n• Regulowana prędkość odtwarzania ulubionych utworów\n\nTEKSTY PIOSENEK NA NADGARSTKU\n• Automatyczne wczytywanie tekstów .lrc\n• Pełnoekranowe przewijane teksty z podświetloną bieżącą linią\n• Dotknij okładki albumu, aby zanurzyć się w tekstach\n\nPLAYLISTY I KOLEJKA\n• Przechodź do następnego lub poprzedniego utworu prosto z odtwarzacza\n• Zapętl całą listę, odtwarzaj losowo lub powtarzaj jedną piosenkę\n• Automatyczne odtwarzanie następnego utworu — nawet w tle\n\nGRAJ WSZĘDZIE\n• Audio w tle nie przerywa muzyki po wyjściu z aplikacji\n• Działa w pełni offline — po pobraniu połączenie nie jest potrzebne\n• Bez reklam, bez śledzenia, bez kont. Twoje pliki należą do Ciebie.",
+  "keywords": "odtwarzacz,muzyka,wideo,flac,teksty,offline,playlista,audio,media,mp3,mp4,ogg",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Graj", "z nadgarstka"]},
+    {"kicker": "MAC → WATCH", "title": ["Przesyłaj", "w sekundę"]},
+    {"kicker": "FORMATY", "title": ["Muzyka i wideo", "gdzie chcesz"]},
+    {"kicker": "TEKSTY LRC", "title": ["Teksty na", "nadgarstku"]},
+    {"kicker": "PLAYLISTY", "title": ["Kolejka, pętla", "i losowo"]},
+    {"kicker": "OFFLINE", "title": ["Graj", "wszędzie"]}
+  ]
+}

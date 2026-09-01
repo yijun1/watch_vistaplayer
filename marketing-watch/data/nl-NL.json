@@ -1,0 +1,18 @@
+{
+  "locale": "nl-NL",
+  "language": "Dutch",
+  "name": "VistaPlayer - Lokaal en privé",
+  "subtitle": "Muziek en video op je pols",
+  "promotional_text": "VistaPlayer is een zelfstandige muziek- en videospeler voor Apple Watch. Zet bestanden via wifi over vanaf je Mac en speel ze overal af — geen iPhone, volledig offline.",
+  "description": "VistaPlayer — een zelfstandige muziek- en videospeler gemaakt voor Apple Watch.\n\nZet je favoriete nummers en video's via wifi over vanaf je Mac en laat je iPhone thuis: tijdens het hardlopen, in de sportschool of onderweg speelt je media direct vanaf je pols — volledig offline.\n\nGEMAAKT VOOR APPLE WATCH\n• Een echte zelfstandige watchOS-app — geen iPhone-companion nodig\n• Strak, minimalistisch donker ontwerp voor de pols\n• Zoeken met de Digital Crown, snel ±15s overslaan en tik voor video op volledig scherm\n\nEENVOUDIG OVERZETTEN VANAF JE MAC\n• Gratis companion-server voor macOS — geen accounts, geen cloud\n• Blader door de mediamappen van je Mac rechtstreeks op je horloge\n• Download via lokaal wifi en bewaar bestanden op je horloge\n\nAL JE AUDIO EN VIDEO\n• MP3, M4A, AAC, WAV, MP4, MOV en M4V spelen native af\n• FLAC-, OGG- en Opus-ondersteuning via een speciale audio-engine\n• Verstelbare afspeelsnelheid voor je favoriete tracks\n\nSONGTEKSTEN OP JE POLS\n• Automatisch .lrc-songteksten laden\n• Scrollende songteksten op volledig scherm met de huidige regel gemarkeerd\n• Tik op de albumhoes om in de songteksten te duiken\n\nAFSPEELLIJSTEN EN WACHTRIJ\n• Ga naar het volgende of vorige nummer direct vanuit de speler\n• Herhaal de hele lijst, speel willekeurig af of herhaal één nummer\n• Speel automatisch het volgende nummer af — ook op de achtergrond\n\nBLIJF OVERAL AFSPELEN\n• Achtergrondaudio laat de muziek doorspelen als je de app verlaat\n• Werkt volledig offline — geen verbinding nodig na het downloaden\n• Geen advertenties, geen tracking, geen accounts. Je bestanden blijven van jou.",
+  "keywords": "horloge speler,muziek,video,flac,songteksten,offline,afspeellijst,audio,media,mp3,mp4,ogg",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Jouw pols,", "jouw speler"]},
+    {"kicker": "MAC → WATCH", "title": ["Overzetten", "in seconden"]},
+    {"kicker": "ALLE FORMATEN", "title": ["Muziek & video", "voor onderweg"]},
+    {"kicker": "LRC-TEKSTEN", "title": ["Songteksten", "op je pols"]},
+    {"kicker": "AFSPEELLIJSTEN", "title": ["Wachtrij,", "loop & shuffle"]},
+    {"kicker": "OFFLINE", "title": ["Speel", "overal af"]}
+  ]
+}

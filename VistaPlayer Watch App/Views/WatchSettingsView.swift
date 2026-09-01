@@ -2,7 +2,7 @@
 //  WatchSettingsView.swift
 //  VistaPlayer Watch App
 //
-//  设置页：Mac Server 地址（直接输入）+ 存储管理 + 播放偏好
+//  设置页：Mac Server 地址（直接输入）+ 存储管理 + 播放偏好 + 界面语言
 //
 
 import SwiftUI
@@ -29,10 +29,10 @@ struct WatchSettingsView: View {
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     }
-                    
+
                     // 端口输入
                     HStack {
-                        Text("端口")
+                        Text(L("端口"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                         TextField("8000", text: Binding(
@@ -47,7 +47,7 @@ struct WatchSettingsView: View {
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     }
-                    
+
                     // 当前完整 URL 预览
                     if let url = settings.macServerURL {
                         Text(url.absoluteString)
@@ -55,31 +55,31 @@ struct WatchSettingsView: View {
                             .foregroundStyle(.secondary)
                             .lineLimit(1)
                     }
-                    
+
                     // 清空缓存
                     Button {
                         showingClearCacheConfirm = true
                     } label: {
-                        Label("清空缓存", systemImage: "trash")
+                        Label(L("清空缓存"), systemImage: "trash")
                             .foregroundStyle(.red)
                     }
                 } header: {
                     Text("Mac Server")
                 } footer: {
-                    Text("Mac 上运行: python3 vistaplayer-server.py ~/Movies --port 8000")
+                    Text(L("Mac 上运行: python3 vistaplayer-server.py ~/Movies --port 8000"))
                         .font(.caption2)
                 }
                 
                 // 存储
                 Section {
                     storageRow
-                    
-                    Toggle("播放后自动清理", isOn: Binding(
+
+                    Toggle(L("播放后自动清理"), isOn: Binding(
                         get: { settings.autoCleanupAfterPlay },
                         set: { settings.autoCleanupAfterPlay = $0 }
                     ))
-                    
-                    Picker("存储配额", selection: Binding(
+
+                    Picker(L("存储配额"), selection: Binding(
                         get: { settings.storageQuotaGB },
                         set: { settings.storageQuotaGB = $0 }
                     )) {
@@ -88,67 +88,86 @@ struct WatchSettingsView: View {
                         Text("2 GB").tag(2.0)
                     }
                 } header: {
-                    Text("存储")
+                    Text(L("存储"))
                 }
-                
+
                 // 播放
                 Section {
-                    Picker("默认倍速", selection: Binding(
+                    Picker(L("默认倍速"), selection: Binding(
                         get: { settings.defaultPlaybackRate },
                         set: { settings.defaultPlaybackRate = $0 }
                     )) {
                         Text("0.5x").tag(0.5)
+                        Text("0.75x").tag(0.75)
                         Text("1.0x").tag(1.0)
+                        Text("1.25x").tag(1.25)
                         Text("1.5x").tag(1.5)
                         Text("2.0x").tag(2.0)
                     }
-                    
-                    Toggle("后台音频", isOn: Binding(
+
+                    Toggle(L("后台音频"), isOn: Binding(
                         get: { settings.backgroundAudioEnabled },
                         set: { settings.backgroundAudioEnabled = $0 }
                     ))
                 } header: {
-                    Text("播放")
+                    Text(L("播放"))
                 }
-                
+
+                // 通用 —— 界面语言
+                Section {
+                    NavigationLink {
+                        WatchLanguageView()
+                    } label: {
+                        HStack {
+                            Text(L("语言"))
+                            Spacer()
+                            Text(settings.appLanguage.displayName)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                    }
+                } header: {
+                    Text(L("通用"))
+                }
+
                 // 关于
                 Section {
                     HStack {
-                        Text("版本")
+                        Text(L("版本"))
                         Spacer()
                         Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")
                             .foregroundStyle(.secondary)
                     }
                 } header: {
-                    Text("关于")
+                    Text(L("关于"))
                 }
             }
-            .navigationTitle("设置")
+            .navigationTitle(L("设置"))
             .navigationBarTitleDisplayMode(.inline)
-            .alert("清空缓存？", isPresented: $showingClearCacheConfirm) {
-                Button("清空", role: .destructive) {
+            .alert(L("清空缓存？"), isPresented: $showingClearCacheConfirm) {
+                Button(L("清空"), role: .destructive) {
                     appModel.storage.deleteTmpFiles()
                     appModel.refreshLocalFiles()
                 }
-                Button("取消", role: .cancel) {}
+                Button(L("取消"), role: .cancel) {}
             } message: {
-                Text("所有临时下载文件将被删除")
+                Text(L("所有临时下载文件将被删除"))
             }
         }
     }
-    
+
     // MARK: - Storage Row
-    
+
     private var storageRow: some View {
         let quotaBytes = UInt64(settings.storageQuotaGB * 1_000_000_000)
         let usage = appModel.storage.currentUsage()
         let percent = quotaBytes > 0 ? Double(usage) / Double(quotaBytes) : 0
-        
+
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Image(systemName: "internaldrive")
                     .foregroundStyle(.orange)
-                Text("存储")
+                Text(L("存储"))
                 Spacer()
                 Text("\(ByteCountFormatter.string(fromByteCount: Int64(usage), countStyle: .file)) / \(ByteCountFormatter.string(fromByteCount: Int64(quotaBytes), countStyle: .file))")
                     .font(.caption2)

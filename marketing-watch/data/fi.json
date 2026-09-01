@@ -1,0 +1,18 @@
+{
+  "locale": "fi",
+  "language": "Finnish",
+  "name": "VistaPlayer - Pysyy laitteella",
+  "subtitle": "Musiikki ja video ranteeseen",
+  "promotional_text": "VistaPlayer on itsenäinen musiikki- ja videosoitin Apple Watchille. Siirrä tiedostot Macilta Wi-Fin kautta ja toista missä tahansa — ei iPhonea, täysin offline.",
+  "description": "VistaPlayer — itsenäinen musiikki- ja videosoitin, joka on tehty Apple Watchille.\n\nSiirrä suosikkikappaleesi ja -videosi Macilta Wi-Fin kautta ja jätä iPhone kotiin: lenkillä, salilla tai liikkeellä media toistuu suoraan ranteestasi — täysin offline-tilassa.\n\nTEHTY APPLE WATCHILLE\n• Aidosti itsenäinen watchOS-sovellus — iPhonea ei tarvita\n• Selkeä, minimalistinen tumma rantedesign\n• Digital Crown -kelaus, nopea ±15 s hyppy ja napauta video koko näytölle\n\nHELPPO SIIRTO MACILTA\n• Ilmainen macOS-palvelinsovellus — ei tilejä, ei pilveä\n• Selaa Macin mediakansioita suoraan kellosta\n• Lataa paikallisen Wi-Fin kautta ja säilytä tiedostot kellossa\n\nKAIKKI ÄÄNI JA VIDEO\n• MP3, M4A, AAC, WAV, MP4, MOV ja M4V toistuvat suoraan\n• FLAC-, OGG- ja Opus-tuki erillisellä äänikoneella\n• Säädettävä toistonopeus suosikkiraitoihisi\n\nSANOTUKSET RANTEESSA\n• Automaattinen .lrc-sanoitusten lataus\n• Koko näytön vierivät sanoitukset, nykyinen rivi korostettuna\n• Napauta albumikantta sukeltaaksesi sanoituksiin\n\nSOITTOLISTAT JA JONO\n• Siirry seuraavaan tai edelliseen kappaleeseen suoraan soittimesta\n• Toista koko lista, satunnaissoita tai toista yhtä kappaletta\n• Seuraava kappale alkaa automaattisesti — myös taustalla\n\nTOISTA MISSÄ TAHANSA\n• Taustatoisto pitää musiikin soimassa, kun poistut sovelluksesta\n• Toimii täysin offline-tilassa — yhteyttä ei tarvita latauksen jälkeen\n• Ei mainoksia, ei seurantaa, ei tilejä. Tiedostosi ovat aina sinun.",
+  "keywords": "kello soitin,musiikki,video,flac,sanoitukset,offline,soittolista,ääni,media,mp3,mp4,ogg",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Ranteesi", "soitin"]},
+    {"kicker": "MAC → KELLO", "title": ["Siirrä", "sekunneissa"]},
+    {"kicker": "KAIKKI MUODOT", "title": ["Musiikki ja", "video mukana"]},
+    {"kicker": "LRC-TEKSTIT", "title": ["Sanoitukset", "ranteessa"]},
+    {"kicker": "SOITTOLISTAT", "title": ["Jono, kertaus", "& satunnainen"]},
+    {"kicker": "OFFLINE", "title": ["Toista", "missä vain"]}
+  ]
+}

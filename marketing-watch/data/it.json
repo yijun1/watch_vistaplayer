@@ -1,0 +1,18 @@
+{
+  "locale": "it",
+  "language": "Italian",
+  "name": "VistaPlayer - Locale e privato",
+  "subtitle": "Musica e video al polso",
+  "promotional_text": "VistaPlayer è un lettore musicale e video autonomo per Apple Watch. Trasferisci i file dal Mac via Wi-Fi e riproducili ovunque — senza iPhone, completamente offline.",
+  "description": "VistaPlayer — un lettore musicale e video autonomo, pensato per Apple Watch.\n\nTrasferisci le tue canzoni e i tuoi video preferiti dal Mac via Wi-Fi, poi lascia a casa l'iPhone: durante la corsa, in palestra o in viaggio, i tuoi contenuti partono direttamente dal polso — completamente offline.\n\nPENSATO PER APPLE WATCH\n• Una vera app watchOS autonoma — nessun iPhone richiesto\n• Design scuro, pulito e minimale, pensato per il polso\n• Ricerca con la Digital Crown, salto rapido di ±15 s e video a tutto schermo con un tocco\n\nTRASFERIMENTI FACILI DAL MAC\n• Server companion gratuito per macOS — niente account, niente cloud\n• Sfoglia le cartelle multimediali del Mac direttamente dall'orologio\n• Scarica via Wi-Fi locale e tieni i file sull'orologio\n\nTUTTO IL TUO AUDIO E VIDEO\n• MP3, M4A, AAC, WAV, MP4, MOV e M4V in riproduzione nativa\n• FLAC, OGG e Opus supportati da un motore audio dedicato\n• Velocità di riproduzione regolabile per i tuoi brani preferiti\n\nI TESTI AL POLSO\n• Caricamento automatico dei testi .lrc\n• Testi a tutto schermo che scorrono con la riga corrente evidenziata\n• Tocca la copertina dell'album per immergerti nei testi\n\nPLAYLIST E CODA\n• Passa al brano successivo o precedente direttamente dal lettore\n• Ripeti tutta la lista, riproduzione casuale o ripetizione di un brano\n• Riproduzione automatica del brano successivo — anche in background\n\nCONTINUA AD ASCOLTARE OVUNQUE\n• L'audio in background continua anche dopo aver lasciato l'app\n• Funziona completamente offline — dopo il download non serve connessione\n• Niente pubblicità, niente tracciamento, niente account. I tuoi file restano tuoi.",
+  "keywords": "musica,video,lettore,testi,offline,playlist,audio,media,mp3,flac,mp4,ogg",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Il tuo polso,", "il tuo lettore"]},
+    {"kicker": "MAC → WATCH", "title": ["Trasferisci", "in un lampo"]},
+    {"kicker": "OGNI FORMATO", "title": ["Musica e video", "sempre con te"]},
+    {"kicker": "TESTI LRC", "title": ["I testi al", "tuo polso"]},
+    {"kicker": "PLAYLIST", "title": ["Coda, loop", "e shuffle"]},
+    {"kicker": "OFFLINE", "title": ["Ascolta", "ovunque"]}
+  ]
+}

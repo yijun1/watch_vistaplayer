@@ -1,0 +1,1 @@
+watch player,music,video,flac,lyrics,offline,playlist,audio,media,mp3,mp4,ogg

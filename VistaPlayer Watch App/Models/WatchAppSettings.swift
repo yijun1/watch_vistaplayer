@@ -24,6 +24,7 @@ final class WatchAppSettings: ObservableObject {
         static let backgroundAudioEnabled = "background_audio_enabled"
         static let shuffleEnabled = "play_shuffle_enabled"
         static let loopMode = "play_loop_mode"
+        static let appLanguage = "ui_app_language"
     }
 
     private let defaults = UserDefaults.standard
@@ -79,7 +80,24 @@ final class WatchAppSettings: ObservableObject {
     @Published var loopMode: WatchLoopMode {
         didSet { defaults.set(loopMode.rawValue, forKey: Keys.loopMode) }
     }
-    
+
+    // MARK: - 界面语言
+
+    /// 界面语言（默认跟随系统）。切换时由 WatchRootView 的 .id/.environment 联动整树重建。
+    @Published var appLanguage: WatchAppLanguage {
+        didSet {
+            defaults.set(appLanguage.rawValue, forKey: Keys.appLanguage)
+            // 同步 AppleLanguages：下次启动系统层（格式化/未走 L() 的字符串）也生效
+            if let code = appLanguage.languageCode {
+                defaults.set([code], forKey: "AppleLanguages")
+            } else {
+                defaults.removeObject(forKey: "AppleLanguages")
+            }
+            // 运行期查表即时切换（L() 经 ObjC Bundle 通道，已被重定向）
+            WatchLocalization.apply(appLanguage)
+        }
+    }
+
     // MARK: - 初始化
     
     init() {
@@ -98,6 +116,11 @@ final class WatchAppSettings: ObservableObject {
             // 默认列表循环：用户点播任一曲目后，播完自动连播下一首
             // （用户仍可在播放器 ⟲ 按钮切到 关/单曲）
             self.loopMode = .all
+        }
+        if let raw = d.string(forKey: Keys.appLanguage), let lang = WatchAppLanguage(rawValue: raw) {
+            self.appLanguage = lang
+        } else {
+            self.appLanguage = .system
         }
     }
 }

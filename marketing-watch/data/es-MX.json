@@ -1,0 +1,18 @@
+{
+  "locale": "es-MX",
+  "language": "Spanish (Mexico)",
+  "name": "VistaPlayer - Local y privado",
+  "subtitle": "Música y video en tu muñeca",
+  "promotional_text": "VistaPlayer es un reproductor de música y video para Apple Watch. Transfiere archivos de tu Mac por Wi-Fi y escucha donde quieras — sin iPhone, sin conexión.",
+  "description": "VistaPlayer — un reproductor de música y video independiente, creado para Apple Watch.\n\nTransfiere tus canciones y videos favoritos desde tu Mac por Wi-Fi y olvídate del iPhone: al correr, en el gimnasio o en el camino, tu música y tus videos suenan desde tu muñeca — totalmente sin conexión.\n\nCREADO PARA APPLE WATCH\n• Una verdadera app independiente de watchOS — sin iPhone\n• Diseño oscuro, limpio y minimalista, pensado para la muñeca\n• Navegación con la Digital Crown, salto rápido de ±15 s y video a pantalla completa con un toque\n\nTRANSFERENCIAS FÁCILES DESDE TU MAC\n• Servidor complementario gratuito para macOS — sin cuentas, sin nube\n• Explora las carpetas de tu Mac directamente desde el reloj\n• Descarga por Wi-Fi local y guarda los archivos en tu reloj\n\nTODA TU MÚSICA Y TUS VIDEOS\n• MP3, M4A, AAC, WAV, MP4, MOV y M4V se reproducen de forma nativa\n• FLAC, OGG y Opus con un motor de audio dedicado\n• Velocidad de reproducción ajustable para tus pistas favoritas\n\nLETRAS EN TU MUÑECA\n• Carga automática de letras .lrc\n• Letras a pantalla completa con desplazamiento y la línea actual resaltada\n• Toca la carátula del álbum para sumergirte en las letras\n\nLISTAS Y COLA DE REPRODUCCIÓN\n• Salta a la pista siguiente o anterior directamente desde el reproductor\n• Repite toda la lista, reproducción aleatoria o una sola canción\n• Reproduce la siguiente pista automáticamente — incluso en segundo plano\n\nSIGUE ESCUCHANDO DONDE SEA\n• El audio en segundo plano sigue sonando al salir de la app\n• Funciona totalmente sin conexión — tras la descarga no necesitas internet\n• Sin anuncios, sin rastreo, sin cuentas. Tus archivos son tuyos.",
+  "keywords": "reproductor,música,video,flac,letras,offline,listas,audio,medios,mp3,mp4,ogg",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Tu muñeca,", "tu reproductor"]},
+    {"kicker": "MAC → WATCH", "title": ["Transfiere", "en segundos"]},
+    {"kicker": "FORMATOS", "title": ["Música y video", "a todas partes"]},
+    {"kicker": "LETRAS LRC", "title": ["Letras en", "tu muñeca"]},
+    {"kicker": "LISTAS", "title": ["Cola, repetir", "y aleatorio"]},
+    {"kicker": "OFFLINE", "title": ["Reproduce", "donde sea"]}
+  ]
+}

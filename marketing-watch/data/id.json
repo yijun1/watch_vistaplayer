@@ -1,0 +1,18 @@
+{
+  "locale": "id",
+  "language": "Indonesian",
+  "name": "VistaPlayer - Lokal & Privat",
+  "subtitle": "Musik & Video di Pergelangan",
+  "promotional_text": "VistaPlayer adalah pemutar musik & video mandiri untuk Apple Watch. Transfer file dari Mac lewat Wi-Fi, lalu putar di mana saja — tanpa iPhone, sepenuhnya offline.",
+  "description": "VistaPlayer — pemutar musik dan video mandiri yang dibuat untuk Apple Watch.\n\nTransfer lagu dan video favoritmu dari Mac lewat Wi-Fi, lalu tinggalkan iPhone di rumah: saat lari, di gym, atau di perjalanan, media-mu diputar langsung dari pergelangan tangan — sepenuhnya offline.\n\nDIBUAT UNTUK APPLE WATCH\n• Aplikasi watchOS mandiri sejati — tanpa perlu pendamping iPhone\n• Desain gelap yang bersih dan minimal, disetel untuk pergelangan tangan\n• Seek dengan Digital Crown, lompat cepat ±15 detik, dan video layar penuh dengan sekali ketuk\n\nTRANSFER MUDAH DARI MAC\n• Server pendamping gratis untuk macOS — tanpa akun, tanpa cloud\n• Jelajahi folder media Mac langsung dari jam tangan\n• Unduh lewat Wi-Fi lokal dan simpan file di jam tanganmu\n\nSEMUA AUDIO & VIDEO-MU\n• MP3, M4A, AAC, WAV, MP4, MOV, dan M4V diputar secara native\n• FLAC, OGG, dan Opus didukung lewat mesin audio khusus\n• Kecepatan putar yang bisa diatur untuk lagu favoritmu\n\nLIRIK DI PERGELANGAN TANGAN\n• Pemuatan lirik .lrc otomatis\n• Lirik layar penuh yang bergulir dengan baris aktif tersorot\n• Ketuk sampul album untuk masuk ke lirik\n\nPLAYLIST & ANTRIAN\n• Lompat ke lagu berikutnya atau sebelumnya langsung dari pemutar\n• Ulangi seluruh daftar, acak, atau ulangi satu lagu\n• Lagu berikutnya diputar otomatis — bahkan di latar belakang\n\nTERUS BERPUTAR DI MANA SAJA\n• Audio latar belakang membuat musik terus berjalan setelah kamu keluar dari aplikasi\n• Bekerja sepenuhnya offline — tak perlu koneksi setelah diunduh\n• Tanpa iklan, tanpa pelacakan, tanpa akun. File-mu tetap milikmu.",
+  "keywords": "musik,video,pemutar,lirik,offline,playlist,audio,media,mp3,flac,mp4,ogg",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Pergelanganmu,", "Pemutarmu"]},
+    {"kicker": "MAC → WATCH", "title": ["Transfer", "Sekejap Saja"]},
+    {"kicker": "SEMUA FORMAT", "title": ["Musik & Video", "Ke Mana Saja"]},
+    {"kicker": "LIRIK LRC", "title": ["Lirik di", "Pergelanganmu"]},
+    {"kicker": "PLAYLIST", "title": ["Antri, Ulang", "& Acak"]},
+    {"kicker": "OFFLINE", "title": ["Putar", "Di Mana Saja"]}
+  ]
+}

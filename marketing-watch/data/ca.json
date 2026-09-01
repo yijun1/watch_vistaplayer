@@ -1,0 +1,18 @@
+{
+  "locale": "ca",
+  "language": "Catalan",
+  "name": "VistaPlayer - Local i privat",
+  "subtitle": "Música i vídeo al canell",
+  "promotional_text": "VistaPlayer és un reproductor de música i vídeo independent per a l'Apple Watch. Passa fitxers del Mac per Wi-Fi i reprodueix-los on vulguis, sense iPhone.",
+  "description": "VistaPlayer: un reproductor de música i vídeo independent fet per a l'Apple Watch.\n\nPassa les teves cançons i vídeos preferits del Mac a l'rellotge per Wi-Fi i deixa l'iPhone a casa: per córrer, al gimnàs o de camí, el teu contingut sona directament des del canell, totalment fora de línia.\n\nFET PER A L'APPLE WATCH\n• Una app de watchOS realment independent: no cal cap company a l'iPhone\n• Disseny fosc, net i minimalista pensat per al canell\n• Cerca amb la Digital Crown, salts ràpids de ±15 s i vídeo a pantalla completa amb un toc\n\nTRANSFERÈNCIES FÀCILS DES DEL MAC\n• Servidor complementari gratuït per a macOS: sense comptes ni núvol\n• Navega per les carpetes multimèdia del Mac des del rellotge\n• Descarrega per Wi-Fi local i desa els fitxers al rellotge\n\nTOT EL TEU ÀUDIO I VÍDEO\n• MP3, M4A, AAC, WAV, MP4, MOV i M4V es reprodueixen de manera nativa\n• FLAC, OGG i Opus compatibles gràcies a un motor d'àudio dedicat\n• Velocitat de reproducció ajustable per a les teves cançons\n\nLES LLETRES, AL TEU CANELL\n• Càrrega automàtica de lletres .lrc\n• Lletres a pantalla completa amb desplaçament i la línia actual destacada\n• Toca la caràtula de l'àlbum per submergir-te en la lletra\n\nLLISTES I CUA\n• Passa a la pista següent o anterior directament des del reproductor\n• Repeteix tota la llista, reproducció aleatòria o una sola cançó\n• Reproducció automàtica de la pista següent, fins i tot en segon pla\n\nCONTINUA ESCOLTANT ON SIGUIS\n• L'àudio en segon pla continua sonant quan surts de l'app\n• Funciona totalment fora de línia: no cal connexió després de la descàrrega\n• Sense anuncis, sense seguiment, sense comptes. Els teus fitxers són teus.",
+  "keywords": "reproductor,música,vídeo,lletres,fora de línia,llistes,àudio,watch,mp3,flac",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Música i vídeo", "al teu canell"]},
+    {"kicker": "MAC → WATCH", "title": ["Transferència", "en segons"]},
+    {"kicker": "TOTS FORMATS", "title": ["Música i vídeo", "a tot arreu"]},
+    {"kicker": "LLETRES LRC", "title": ["Lletres al", "teu canell"]},
+    {"kicker": "LLISTES", "title": ["Cua, repetició", "i aleatori"]},
+    {"kicker": "FORA DE LÍNIA", "title": ["Reprodueix", "a tot arreu"]}
+  ]
+}

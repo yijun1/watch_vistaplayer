@@ -1,0 +1,18 @@
+{
+  "locale": "ms",
+  "language": "Malay",
+  "name": "VistaPlayer - Lokal & Peribadi",
+  "subtitle": "Muzik & Video di Pergelangan",
+  "promotional_text": "VistaPlayer ialah pemain muzik & video kendiri untuk Apple Watch. Pindahkan fail dari Mac melalui Wi-Fi, dan main di mana-mana — tanpa iPhone, sepenuhnya luar talian.",
+  "description": "VistaPlayer — pemain muzik dan video kendiri yang direka untuk Apple Watch.\n\nPindahkan lagu dan video kegemaran anda dari Mac melalui Wi-Fi, kemudian tinggalkan iPhone anda: semasa berlari, di gim, atau ketika bergerak, media anda dimainkan terus dari pergelangan tangan — sepenuhnya luar talian.\n\nDIREKA UNTUK APPLE WATCH\n• Aplikasi watchOS kendiri yang sebenar — tanpa iPhone pendamping\n• Rekaan gelap minimal yang kemas, disesuaikan untuk pergelangan tangan\n• Navigasi Digital Crown, langkau ±15s pantas dan video skrin penuh dengan satu sentuhan\n\nPEMINDAHAN MUDAH DARI MAC ANDA\n• Pelayan pendamping percuma untuk macOS — tiada akaun, tiada awan\n• Layari folder media Mac anda terus dari jam\n• Muat turun melalui Wi-Fi setempat dan simpan fail dalam jam anda\n\nSEMUA AUDIO & VIDEO ANDA\n• MP3, M4A, AAC, WAV, MP4, MOV dan M4V dimainkan secara asli\n• FLAC, OGG dan Opus disokong melalui enjin audio khusus\n• Kelajuan main balik boleh dilaras untuk trek kegemaran anda\n\nLIRIK DI PERGELANGAN TANGAN\n• Pemuatan lirik .lrc secara automatik\n• Lirik skrin penuh yang menatal dengan baris semasa diserlahkan\n• Sentuh seni album untuk menyelam ke dalam lirik\n\nSENARAI MAIN & GILIRAN\n• Langkau ke trek seterusnya atau sebelumnya terus dari pemain\n• Ulang keseluruhan senarai, rawak, atau ulang satu lagu\n• Main trek seterusnya secara automatik — walaupun di latar belakang\n\nTERUS BERMAIN DI MANA-MANA\n• Audio latar belakang memastikan muzik berterusan selepas anda meninggalkan apl\n• Berfungsi sepenuhnya luar talian — tiada sambungan diperlukan selepas muat turun\n• Tiada iklan, tiada penjejakan, tiada akaun. Fail anda kekal milik anda.",
+  "keywords": "pemain,muzik,video,flac,lirik,luar talian,senarai main,audio,media,mp3,mp4,ogg",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Pemain Anda,", "Di Pergelangan"]},
+    {"kicker": "MAC → WATCH", "title": ["Pindah dalam", "Beberapa Saat"]},
+    {"kicker": "SEMUA FORMAT", "title": ["Muzik & Video", "Ke Mana Saja"]},
+    {"kicker": "LIRIK LRC", "title": ["Lirik di", "Pergelangan"]},
+    {"kicker": "SENARAI MAIN", "title": ["Gilir, Ulang", "& Rawak"]},
+    {"kicker": "LUAR TALIAN", "title": ["Main di", "Mana-mana"]}
+  ]
+}

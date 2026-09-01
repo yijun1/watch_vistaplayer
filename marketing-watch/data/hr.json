@@ -1,0 +1,18 @@
+{
+  "locale": "hr",
+  "language": "Croatian",
+  "name": "VistaPlayer - Lokalno i čisto",
+  "subtitle": "Glazba i video na zapešću",
+  "promotional_text": "VistaPlayer je samostalni player za glazbu i video za Apple Watch. Prenesite datoteke s Maca preko Wi-Fija i slušajte bilo gdje — bez iPhonea, potpuno offline.",
+  "description": "VistaPlayer — samostalni player za glazbu i video napravljen za Apple Watch.\n\nPrenesite omiljene pjesme i videozapise s Maca preko Wi-Fija, a zatim ostavite iPhone: na trčanju, u teretani ili u pokretu — vaš sadržaj reproducira se izravno sa zapešća, potpuno offline.\n\nNAPRAVLJEN ZA APPLE WATCH\n• Prava samostalna watchOS aplikacija — nije potreban prateći iPhone\n• Čist, minimalistički tamni dizajn prilagođen zapešću\n• Navigacija Digital Crownom, brzo preskakanje ±15 s i video na cijelom zaslonu jednim dodirom\n\nJEDNOSTAVAN PRIJENOS S MACA\n• Besplatni prateći poslužitelj za macOS — bez računa, bez oblaka\n• Pregledavajte medijske mape na Macu izravno sata\n• Preuzmite preko lokalnog Wi-Fija i zadržite datoteke na satu\n\nSVA VAŠA GLAZBA I VIDEO\n• MP3, M4A, AAC, WAV, MP4, MOV i M4V reproduciraju se nativno\n• FLAC, OGG i Opus podržani namjenskim audio mehanizmom\n• Podesiva brzina reprodukcije za omiljene pjesme\n\nSTIHOVI NA VAŠEM ZAPEŠĆU\n• Automatsko učitavanje .lrc stihova\n• Stihovi na cijelom zaslonu s istaknutom trenutačnom strokom\n• Dodirnite omot albuma i uronite u stihove\n\nPLAYLISTE I RED\n• Prijeđite na sljedeću ili prethodnu pjesmu izravno iz playera\n• Ponavljajte cijeli popis, reproducirajte nasumično ili jednu pjesmu\n• Automatska reprodukcija sljedeće pjesme — čak i u pozadini\n\nSLUŠAJTE BILO GDJE\n• Pozadinski audio nastavlja glazbu i nakon izlaska iz aplikacije\n• Radi potpuno offline — nakon preuzimanja veza nije potrebna\n• Bez oglasa, bez praćenja, bez računa. Vaše datoteke ostaju vaše.",
+  "keywords": "player,glazba,video,stihovi,offline,playlista,audio,watch,mp3,flac,mp4",
+  "copyright": "© 2026 VistaPlayer",
+  "screenshots": [
+    {"kicker": "VISTAPLAYER", "title": ["Vaš player", "na zapešću"]},
+    {"kicker": "MAC → WATCH", "title": ["Prijenos", "u sekundi"]},
+    {"kicker": "SVI FORMATI", "title": ["Glazba i video", "u pokretu"]},
+    {"kicker": "LRC STIHOVI", "title": ["Stihovi na", "zapešću"]},
+    {"kicker": "PLAYLISTE", "title": ["Ponavljanje", "i nasumično"]},
+    {"kicker": "OFFLINE", "title": ["Slušajte", "posvuda"]}
+  ]
+}

@@ -1,0 +1,33 @@
+VistaPlayer — trình phát nhạc và video độc lập dành cho Apple Watch.
+
+Chuyển những bài hát và video yêu thích từ Mac qua Wi-Fi, rồi bỏ lại chiếc iPhone: khi chạy bộ, tập gym hay trên đường đi, nội dung phát ngay trên cổ tay bạn — hoàn toàn ngoại tuyến.
+
+DÀNH CHO APPLE WATCH
+• Ứng dụng watchOS độc lập thực sự — không cần iPhone đi kèm
+• Thiết kế tối giản tông tối, tối ưu cho cổ tay
+• Tua bằng Digital Crown, bỏ qua nhanh ±15s và chạm để xem video toàn màn hình
+
+TRUYỀN FILE DỄ DÀNG TỪ MAC
+• Máy chủ đồng hành miễn phí cho macOS — không tài khoản, không đám mây
+• Duyệt thư mục media trên Mac ngay từ chiếc đồng hồ
+• Tải qua Wi-Fi nội bộ và lưu file ngay trên đồng hồ
+
+MỌI NHẠC VÀ VIDEO CỦA BẠN
+• MP3, M4A, AAC, WAV, MP4, MOV và M4V phát trực tiếp
+• FLAC, OGG và Opus được hỗ trợ qua công cụ âm thanh riêng
+• Tốc độ phát tùy chỉnh cho những bản nhạc yêu thích
+
+LỜI BÀI HÁT TRÊN CỔ TAY
+• Tự động tải lời bài hát .lrc
+• Lời bài hát cuộn toàn màn hình, dòng hiện tại được tô sáng
+• Chạm vào ảnh bìa album để đắm mình trong lời bài hát
+
+PLAYLIST VÀ HÀNG CHỜ
+• Chuyển bài tiếp theo hoặc trước đó ngay từ trình phát
+• Lặp cả danh sách, xáo trộn hoặc lặp lại một bài
+• Tự động phát bài tiếp theo — kể cả trong nền
+
+PHÁT Ở BẤT KỲ ĐÂU
+• Âm thanh nền giữ nhạc tiếp tục sau khi rời ứng dụng
+• Hoạt động hoàn toàn ngoại tuyến — không cần kết nối sau khi tải
+• Không quảng cáo, không theo dõi, không tài khoản. File của bạn vẫn là của bạn.

@@ -1,0 +1,1 @@
+VistaPlayer on itsenäinen musiikki- ja videosoitin Apple Watchille. Siirrä tiedostot Macilta Wi-Fin kautta ja toista missä tahansa — ei iPhonea, täysin offline.

@@ -60,11 +60,16 @@ final class WatchPlayerCore: ObservableObject {
     @Published var error: String?
     /// 当前曲目的内嵌专辑封面（无则 nil，UI 回落到类型图标）
     @Published private(set) var artwork: UIImage?
+    /// 当前音频的 LRC 歌词（无同名 .lrc 或视频 → 空数组，UI 不显示歌词入口）
+    @Published private(set) var lyrics: [WatchLyricLine] = []
     @Published var isBuffering: Bool = false
     /// 当前 volume（范围 0…1），AVPlayer + FLAC 引擎同步修改
     @Published var volume: Float = 1.0
     /// 是否为纯音频（FLAC / MP3 / M4A 等 → 此时播放页显示音频 UI，不挂 VideoPlayer）
     @Published private(set) var isAudioOnly: Bool = false
+
+    /// FLAC fallback 路由倍速固定 1.0x（AVAudioEngine 变速会破音），UI 据此提示用户
+    var isRateLocked: Bool { backend == .flacFallback }
 
     /// 当前播放的文件
     private(set) var currentFile: WatchMediaFile?
@@ -137,6 +142,18 @@ final class WatchPlayerCore: ObservableObject {
             }
         }
 
+        // 音频文件自动加载同名 .lrc 歌词（无则保持空，UI 不显示歌词入口）
+        lyrics = []
+        if file.mediaType == .audio {
+            Task {
+                let lines = WatchLyricsLoader.load(for: file)
+                // 防止快速切歌时旧任务覆盖新曲目的歌词
+                if currentFile?.id == file.id {
+                    lyrics = lines
+                }
+            }
+        }
+
         let ext = file.url.pathExtension.lowercased()
         let kind = Self.route(for: ext)
         isAudioOnly = file.mediaType == .audio
@@ -154,7 +171,7 @@ final class WatchPlayerCore: ObservableObject {
             openFLAC(file: file)
         case .none:
             state = .error
-            error = "未知播放后端"
+            error = L("未知播放后端")
         }
         print("🎬 [Player] open END: state=\(state.rawValue)")
     }
@@ -556,6 +573,7 @@ final class WatchPlayerCore: ObservableObject {
         isBuffering = false
         error = nil
         artwork = nil
+        lyrics = []
     }
 
     // MARK: - Helpers (日志)

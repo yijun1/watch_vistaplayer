@@ -38,9 +38,9 @@ struct WatchFileIntegrityReport: Hashable, Codable {
 
     var shortLabel: String {
         switch status {
-        case .intact:    return "完整"
-        case .unknown:   return "未知"
-        case .corrupted: return "损坏"
+        case .intact:    return L("完整")
+        case .unknown:   return L("未知")
+        case .corrupted: return L("损坏")
         }
     }
 }
@@ -176,9 +176,9 @@ final class WatchIntegrityChecker {
         let fm = FileManager.default
         guard let attrs = try? fm.attributesOfItem(atPath: url.path),
               let size = (attrs[.size] as? NSNumber)?.uint64Value else {
-            return (false, "无法读取文件大小")
+            return (false, L("无法读取文件大小"))
         }
-        guard size > 0 else { return (false, "文件大小为 0") }
+        guard size > 0 else { return (false, L("文件大小为 0")) }
 
         do {
             let fh = try FileHandle(forReadingFrom: url)
@@ -187,13 +187,13 @@ final class WatchIntegrityChecker {
             // 最小需要读取的字节数（header）
             let headerLen = min(Int(size), 32)
             let header = fh.readData(ofLength: headerLen)
-            guard !header.isEmpty else { return (false, "header 读空") }
+            guard !header.isEmpty else { return (false, L("header 读空")) }
 
             switch ext {
             // —— MP4 系 ——
             case "mp4","m4v","m4a","m4b","3gp","mov":
                 // ftyp box at offset 4 (bytes 4..8): "ftyp"
-                if header.count < 12 { return (false, "容器太小，缺少 ftyp 头") }
+                if header.count < 12 { return (false, L("容器太小，缺少 ftyp 头")) }
                 let ftyp = header.subdata(in: 4..<8)
                 if ftyp != Data([0x66, 0x74, 0x79, 0x70]) {
                     // mov 允许 "wide" (77 69 64 65) + mdat 在前，简化处理：只要出现 ftyp somewhere 前 64B
@@ -203,7 +203,7 @@ final class WatchIntegrityChecker {
                     else if searchLen >= 64,
                             let longer = try? Data(contentsOf: url, options: .alwaysMapped).prefix(64),
                             longer.range(of: Data([0x66,0x74,0x79,0x70])) == nil {
-                        return (false, "未找到 ftyp box（不是有效 mp4/m4a/mov 容器）")
+                        return (false, L("未找到 ftyp box（不是有效 mp4/m4a/mov 容器）"))
                     }
                 }
                 return (true, nil)
@@ -211,7 +211,7 @@ final class WatchIntegrityChecker {
             // —— MKV / WebM (EBML header: 1A 45 DF A3) ——
             case "mkv","webm","mka":
                 if header.prefix(4) != Data([0x1A, 0x45, 0xDF, 0xA3]) {
-                    return (false, "缺少 EBML 头（不是有效 MKV/WebM 容器）")
+                    return (false, L("缺少 EBML 头（不是有效 MKV/WebM 容器）"))
                 }
                 return (true, nil)
 
@@ -222,22 +222,22 @@ final class WatchIntegrityChecker {
                 if b0 == 0xFF && (b1 & 0xE0) == 0xE0 && (b1 & 0x18) != 0 && (b1 & 0x06) != 0x06 {
                     return (true, nil)
                 }
-                return (false, "不是有效的 MP3：无 ID3 头也无 MPEG 帧同步字")
+                return (false, L("不是有效的 MP3：无 ID3 头也无 MPEG 帧同步字"))
 
             // —— WAV —— RIFF + WAVE
             case "wav":
-                if header.count < 12 { return (false, "WAV 文件太小") }
+                if header.count < 12 { return (false, L("WAV 文件太小")) }
                 let riff = header.prefix(4)
                 let wave = header.subdata(in: 8..<12)
                 if riff != Data([0x52,0x49,0x46,0x46]) || wave != Data([0x57,0x41,0x56,0x45]) {
-                    return (false, "不是有效的 RIFF/WAVE 容器")
+                    return (false, L("不是有效的 RIFF/WAVE 容器"))
                 }
                 return (true, nil)
 
             // —— FLAC —— "fLaC" magic
             case "flac":
                 if header.prefix(4) != Data([0x66,0x4C,0x61,0x43]) {
-                    return (false, "缺少 fLaC 头")
+                    return (false, L("缺少 fLaC 头"))
                 }
                 return (true, nil)
 
@@ -247,33 +247,33 @@ final class WatchIntegrityChecker {
                 if b0 == 0xFF && (b1 & 0xF0) == 0xF0 {
                     return (true, nil)
                 }
-                return (false, "缺少 ADTS 同步头（不是有效 AAC ADTS）")
+                return (false, L("缺少 ADTS 同步头（不是有效 AAC ADTS）"))
 
             // —— OGG / OGA / OPUS —— "OggS" page header
             case "ogg","oga","opus":
                 if header.prefix(4) != Data([0x4F,0x67,0x67,0x53]) {
-                    return (false, "缺少 OggS 头")
+                    return (false, L("缺少 OggS 头"))
                 }
                 return (true, nil)
 
             // —— WMA / ASF —— ASF GUID 开头 (30 26 B2 75 ...)
             case "wma","wmv":
                 if header.prefix(4) != Data([0x30, 0x26, 0xB2, 0x75]) {
-                    return (false, "缺少 ASF GUID 头")
+                    return (false, L("缺少 ASF GUID 头"))
                 }
                 return (true, nil)
 
             // —— APE (Monkey's Audio) —— "MAC "
             case "ape":
                 if header.prefix(4) != Data([0x4D,0x41,0x43,0x20]) {
-                    return (false, "缺少 MAC 头")
+                    return (false, L("缺少 MAC 头"))
                 }
                 return (true, nil)
 
             // —— TS / M2TS —— sync byte 0x47 每 188 (ts) 或 192 (m2ts w/ timecode)
             case "ts","m2ts":
                 if header[0] != 0x47 {
-                    return (false, "TS 首字节非 0x47 同步字节")
+                    return (false, L("TS 首字节非 0x47 同步字节"))
                 }
                 return (true, nil)
 
@@ -283,21 +283,21 @@ final class WatchIntegrityChecker {
                    header.prefix(4) == Data([0x00,0x00,0x01,0xB3]) {
                     return (true, nil)
                 }
-                return (false, "不是有效的 MPEG-PS / VOB 起始码")
+                return (false, L("不是有效的 MPEG-PS / VOB 起始码"))
 
             // —— AVI —— RIFF + AVI
             case "avi":
-                if header.count < 12 { return (false, "AVI 太小") }
+                if header.count < 12 { return (false, L("AVI 太小")) }
                 let riff = header.prefix(4)
                 let avi  = header.subdata(in: 8..<12)
                 if riff != Data([0x52,0x49,0x46,0x46]) || avi != Data([0x41,0x56,0x49,0x20]) {
-                    return (false, "不是有效 RIFF/AVI 容器")
+                    return (false, L("不是有效 RIFF/AVI 容器"))
                 }
                 return (true, nil)
 
             // —— M3U8 (UTF-8 text starting with #EXTM3U) ——
             case "m3u8":
-                if header.count < 7 { return (false, "M3U8 太小") }
+                if header.count < 7 { return (false, L("M3U8 太小")) }
                 let head7 = header.prefix(7)
                 if String(data: head7, encoding: .utf8) == "#EXTM3U" {
                     return (true, nil)
@@ -307,13 +307,13 @@ final class WatchIntegrityChecker {
                     let withoutBOM = header.subdata(in: 3..<10)
                     if String(data: withoutBOM, encoding: .utf8) == "#EXTM3U" { return (true, nil) }
                 }
-                return (false, "缺少 #EXTM3U 头")
+                return (false, L("缺少 #EXTM3U 头"))
 
             default:
                 return (true, nil)
             }
         } catch {
-            return (false, "打开文件失败: \(error.localizedDescription)")
+            return (false, String(format: L("打开文件失败: %@"), error.localizedDescription))
         }
     }
 
@@ -332,7 +332,7 @@ final class WatchIntegrityChecker {
                 status: .corrupted,
                 expectedBytes: manifest?.expectedBytes ?? -1,
                 actualBytes: -1,
-                reason: "文件不存在",
+                reason: L("文件不存在"),
                 checkedAt: Date()
             )
         }
@@ -347,10 +347,10 @@ final class WatchIntegrityChecker {
         if let m = manifest {
             if m.expectedBytes > 0, actualSize != m.expectedBytes {
                 status = .corrupted
-                reason = "大小不匹配: 期望 \(ByteCountFormatter.string(fromByteCount: m.expectedBytes, countStyle: .file)), 实际 \(ByteCountFormatter.string(fromByteCount: actualSize, countStyle: .file))"
+                reason = String(format: L("大小不匹配: 期望 %@, 实际 %@"), ByteCountFormatter.string(fromByteCount: m.expectedBytes, countStyle: .file), ByteCountFormatter.string(fromByteCount: actualSize, countStyle: .file))
             } else if m.actualBytes > 0, actualSize != m.actualBytes {
                 status = .corrupted
-                reason = "文件被改写: 记录 \(m.actualBytes)B vs 当前 \(actualSize)B"
+                reason = String(format: L("文件被改写: 记录 %lldB vs 当前 %lldB"), m.actualBytes, actualSize)
             } else {
                 status = .intact
             }
@@ -359,7 +359,7 @@ final class WatchIntegrityChecker {
                 let actualFP = Self.quickFingerprint(of: url)
                 if actualFP != expectedFP {
                     status = .corrupted
-                    reason = "文件指纹变化（可能被改写或部分损坏）"
+                    reason = L("文件指纹变化（可能被改写或部分损坏）")
                 }
             }
         }
@@ -369,11 +369,11 @@ final class WatchIntegrityChecker {
             let (magicOK, why) = Self.checkContainerMagic(url: url)
             if !magicOK {
                 status = .corrupted
-                reason = why ?? "容器头校验失败"
+                reason = why ?? L("容器头校验失败")
             } else if status == .unknown {
                 // 没有 manifest，但容器头合法 → 仍然显示 "unknown"，不误导为 "完整"
                 status = .unknown
-                if reason == nil { reason = "无下载元数据，仅容器头通过" }
+                if reason == nil { reason = L("无下载元数据，仅容器头通过") }
             }
         }
 

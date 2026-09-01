@@ -1,0 +1,1 @@
+reprodutor,música,vídeo,flac,letras,offline,playlist,áudio,mídia,mp3,mp4,ogg

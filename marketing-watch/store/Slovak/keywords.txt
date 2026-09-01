@@ -1,0 +1,1 @@
+prehrávač,hudba,video,flac,texty,offline,playlist,zvuk,médiá,mp3,mp4,ogg

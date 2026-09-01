@@ -53,8 +53,21 @@ final class FLACAudioPlayer: ObservableObject {
     private var totalFrames: AVAudioFrameCount = 0
     private var channels: UInt32 = 2
 
-    /// 已经确认渲染完毕的帧偏移（每次 schedule completion +buffer.frameLength 累加）
+    /// 已经确认渲染完毕的帧偏移（每次 schedule completion +buffer.frameLength 累加）。
+    /// .dataRendered completion 即"该 chunk 已播完"，所以 renderedFrames 本身就是
+    /// 准确的播放进度，只是按 0.25s chunk 量化；间隙用墙钟插值（见 updatePosition）。
     private var renderedFrames: AVAudioFramePosition = 0
+
+    /// renderedFrames 最近一次变化（或 play/seek）时的单调墙钟（systemUptime）。
+    /// updatePosition 在 playing 态用 base + (now - progressAnchorWall) 插值。
+    private var progressAnchorWall: TimeInterval = 0
+
+    /// 时间轴代数：seek / ended 重播时 +1。completion 闭包捕获当时的代数，
+    /// 旧代数的 completion 触发时只减 inFlight，不累加 renderedFrames、不补 chunk、
+    /// 不置 ended —— 否则 seek 前在飞的旧 chunk 回调会污染新时间轴的进度。
+    /// （历史教训：曾用 playerNode.playerTime 算进度，seek 后其 sampleTime 不归零
+    ///  且与 renderedFrames 计量重叠，先后造成 2 倍速和 seek 后飙到结尾两个 bug）
+    private var timelineGen: Int = 0
 
     /// 每次调度的帧数 ≈ 0.25s（watch 端内存少，chunk 小一点响应更快）
     private let chunkFrames: AVAudioFrameCount = 11025
@@ -92,6 +105,8 @@ final class FLACAudioPlayer: ObservableObject {
         state = .loading
         position = 0
         renderedFrames = 0
+        progressAnchorWall = ProcessInfo.processInfo.systemUptime
+        timelineGen += 1
         inFlight = 0
 
         do {
@@ -137,7 +152,7 @@ final class FLACAudioPlayer: ObservableObject {
             print("🎼 [FLAC] open OK: \(codec), duration=\(String(format: "%.2f", duration))s, frames=\(totalFrames)")
             state = .paused
         } catch {
-            let msg = "无法解码（FLAC fallback）: \(error.localizedDescription)"
+            let msg = String(format: L("无法解码（FLAC fallback）: %@"), error.localizedDescription)
             print("❌ [FLAC] \(msg)")
             self.error = msg
             state = .error
@@ -194,7 +209,7 @@ final class FLACAudioPlayer: ObservableObject {
         if !setCategorySucceeded {
             // 分类设置失败，但仍让 engine.start() 再试一次（内部也许能兜底）
             throw NSError(domain: "VistaPlayer.FLAC", code: -1,
-                          userInfo: [NSLocalizedDescriptionKey: "无法配置 AVAudioSession category 为 playback"])
+                          userInfo: [NSLocalizedDescriptionKey: L("无法配置 AVAudioSession category 为 playback")])
         }
     }
 
@@ -204,8 +219,10 @@ final class FLACAudioPlayer: ObservableObject {
         guard let file = audioFile else { return }
 
         if state == .ended {
-            // 从头开始
+            // 从头开始：清空队列残留，开启新一代时间轴
+            playerNode.stop()
             renderedFrames = 0
+            timelineGen += 1
             file.framePosition = 0
         }
 
@@ -224,6 +241,7 @@ final class FLACAudioPlayer: ObservableObject {
 
         playerNode.play()
         state = .playing
+        progressAnchorWall = ProcessInfo.processInfo.systemUptime
         startPolling()
 
         print("▶️ [FLAC] play() @ frame \(renderedFrames), inFlight=\(inFlight), rate=\(playbackRate)")
@@ -232,6 +250,8 @@ final class FLACAudioPlayer: ObservableObject {
     /// 暂停
     func pause() {
         guard state == .playing else { return }
+        // 先冻结进度到当前精确值（pause 后轮询停止，插值不再刷新）
+        updatePosition()
         playerNode.pause()
         stopPolling()
         state = .paused
@@ -255,10 +275,13 @@ final class FLACAudioPlayer: ObservableObject {
 
         let wasPlaying = (state == .playing)
 
-        // 丢弃队列中尚未播放的 chunk（否则会先播旧数据再跳到新位置）
+        // 丢弃队列中尚未播放的 chunk（否则会先播旧数据再跳到新位置）。
+        // 同时开启新一代时间轴：旧代数 chunk 的 completion 之后触发时会被忽略。
         playerNode.stop()
         inFlight = 0
+        timelineGen += 1
         renderedFrames = targetFrame
+        progressAnchorWall = ProcessInfo.processInfo.systemUptime
         file.framePosition = targetFrame
         position = clamped
 
@@ -316,6 +339,7 @@ final class FLACAudioPlayer: ObservableObject {
         totalFrames = 0
         channels = 2
         renderedFrames = 0
+        timelineGen += 1
         inFlight = 0
         position = 0
         duration = 0
@@ -368,6 +392,7 @@ final class FLACAudioPlayer: ObservableObject {
         let lastFlagCopy = isLast
         let expectedTotal = totalFrames
         let expectedSampleRate = sampleRate
+        let gen = timelineGen  // 代数捕获：seek/重播后旧 chunk 的回调不得污染新时间轴
 
         playerNode.scheduleBuffer(
             buffer,
@@ -376,8 +401,14 @@ final class FLACAudioPlayer: ObservableObject {
                 // 非隔离回调
                 Task { @MainActor in
                     guard let s = bridgeRef.target else { return }
+                    // 旧代数（seek/重播前调度）的 completion 整个忽略：
+                    // inFlight 已在 seek 时清零重计，进度与 EOF 同样不可信
+                    guard gen == s.timelineGen else { return }
+
                     s.inFlight = max(0, s.inFlight - 1)
                     s.renderedFrames += AVAudioFramePosition(actualLengthCopy)
+                    // 插值锚点随每个 chunk 的播完时刻推进（保持 base+ahead 连续）
+                    s.progressAnchorWall = ProcessInfo.processInfo.systemUptime
 
                     if lastFlagCopy {
                         print("🏁 [FLAC] EOF reached, total=\(expectedTotal), sr=\(expectedSampleRate)")
@@ -418,14 +449,17 @@ final class FLACAudioPlayer: ObservableObject {
     private func updatePosition() {
         guard sampleRate > 0 else { return }
 
-        var inNodeTime: Double = 0
-        if let nodeTime = playerNode.lastRenderTime,
-           let playerTime = playerNode.playerTime(forNodeTime: nodeTime) {
-            inNodeTime = Double(playerTime.sampleTime) / sampleRate
+        // base = 已播完 chunk 的精确位置（.dataRendered completion 即播完时刻）
+        let base = Double(renderedFrames) / sampleRate
+
+        // playing 态在 chunk 间隙用单调墙钟插值；chunk 每 0.25s 播完一次并重设锚点，
+        // 所以插值最多领先 0.25s 就被校准，不会漂移。paused/ended 不插值（冻结）。
+        var est = base
+        if state == .playing {
+            let ahead = max(0, ProcessInfo.processInfo.systemUptime - progressAnchorWall)
+            est = base + ahead
         }
 
-        let base = Double(renderedFrames) / sampleRate
-        let est = max(base, base + inNodeTime)
         position = min(duration, max(0, est))
     }
 }

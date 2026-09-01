@@ -1,0 +1,33 @@
+A VistaPlayer egy önálló zene- és videólejátszó, kifejezetten Apple Watchra.
+
+Vidd át kedvenc dalaidat és videóidat a Macről Wi-fin keresztül, aztán hagyd otthon az iPhone-t: futás közben, az edzőteremben vagy út közben a médiád közvetlenül a csuklódról szól — teljesen offline.
+
+APPLE WATCHRA TERVEZVE
+• Igazi, önálló watchOS app — iPhone-kísérő nélkül
+• Letisztult, minimál sötét dizájn, a csuklóhoz hangolva
+• Keresés a Digital Crownnal, gyors ±15 mp-es ugrás, videó teljes képernyőn egy koppintással
+
+EGYSZERŰ ÁTVITEL MACRŐL
+• Ingyenes macOS kísérőszerver — se fiók, se felhő
+• A Mac médiamappái közvetlenül az óráról böngészhetők
+• Tölts le helyi Wi-fin, és tartsd a fájlokat az órádon
+
+MINDEN AUDIÓD ÉS VIDEÓD
+• MP3, M4A, AAC, WAV, MP4, MOV és M4V natív lejátszással
+• FLAC, OGG és Opus támogatás dedikált hangmotorral
+• Állítható lejátszási sebesség a kedvenc számaidhoz
+
+DALSZÖVEG A CSUKLÓDON
+• Automatikus .lrc dalszöveg-betöltés
+• Teljes képernyős, görögő dalszöveg, az aktuális sor kiemelve
+• Koppints az albumborítóra, és merülj el a dalszövegben
+
+LEJÁTSZÁSI LISTÁK ÉS SOR
+• Ugorj a következő vagy az előző számra közvetlenül a lejátszóból
+• Ismételd az egész listát, keverj, vagy ismételj egy dalt
+• A következő szám automatikusan indul — még háttérben is
+
+JÁTSSZ BÁRHOL TOVÁBB
+• A háttérhang az app elhagyása után is szól
+• Teljesen offline működik — letöltés után nincs szükség kapcsolatra
+• Nincs reklám, nincs követés, nincs fiók. A fájljaid a tieid maradnak.

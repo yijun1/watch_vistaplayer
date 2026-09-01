@@ -1,0 +1,33 @@
+VistaPlayer – ein eigenständiger Musik- und Videoplayer für die Apple Watch.
+
+Übertragen Sie Ihre Lieblingssongs und -videos per WLAN vom Mac und lassen Sie Ihr iPhone zu Hause: Beim Laufen, im Fitnessstudio oder unterwegs spielen Ihre Medien direkt am Handgelenk – komplett offline.
+
+FÜR DIE APPLE WATCH GEMACHT
+• Eine echte, eigenständige watchOS-App – kein iPhone nötig
+• Klares, minimalistisches Dark-Design, abgestimmt aufs Handgelenk
+• Suchen mit der Digital Crown, schneller ±15s-Sprung und Video im Vollbild per Fingertipp
+
+EINFACHE ÜBERTRAGUNG VOM MAC
+• Kostenloser Begleitserver für macOS – keine Konten, keine Cloud
+• Durchsuchen Sie die Medienordner Ihres Mac direkt von der Uhr
+• Laden Sie über lokales WLAN herunter und behalten Sie Dateien auf der Uhr
+
+ALL IHR AUDIO & VIDEO
+• MP3, M4A, AAC, WAV, MP4, MOV und M4V laufen nativ
+• FLAC, OGG und Opus über eine eigene Audio-Engine
+• Anpassbare Wiedergabegeschwindigkeit für Ihre Lieblingstitel
+
+SONGTEXTE AM HANDGELENK
+• Automatisches Laden von .lrc-Texten
+• Vollbild-Songtexte mit hervorgehobener aktueller Zeile
+• Tippen Sie auf das Albumcover und tauchen Sie in den Text ein
+
+PLAYLISTS & WARTESCHLANGE
+• Springen Sie direkt aus dem Player zum nächsten oder vorherigen Titel
+• Ganze Liste in der Schleife, Zufallswiedergabe oder ein Titel im Repeat
+• Automatische Wiedergabe des nächsten Titels – auch im Hintergrund
+
+ÜBERALL WEITERHÖREN
+• Hintergrund-Audio lässt die Musik weiterlaufen, nachdem Sie die App verlassen
+• Funktioniert komplett offline – nach dem Download keine Verbindung nötig
+• Keine Werbung, kein Tracking, keine Konten. Ihre Dateien bleiben Ihre.
